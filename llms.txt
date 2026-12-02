@@ -1,0 +1,289 @@
+# 余岂 AI API 文档
+
+Canonical documentation: https://docs.yuqitoken.cn/
+Machine contract: https://docs.yuqitoken.cn/api-contract.json
+Default OpenAI-compatible base URL: https://api.yuqitoken.cn/v1
+GPT Image 2 multipart synchronous edits base URL: https://direct-api.yuqitoken.cn/v1
+GPT Image 2.5 multipart synchronous edits base URL: https://direct-api.yuqitoken.cn/v1
+
+## GPT text quick start
+
+Base URL: https://api.yuqitoken.cn/v1
+Authentication: Authorization: Bearer YOUR_API_KEY
+Minimum entry: POST /v1/chat/completions with model and messages.
+Read the exact model ID and full compatibility rules from api-contract.json.
+
+## Claude Code contract
+
+Availability: available; action: allow_call.
+Base URL: https://api.yuqitoken.cn (do not append /v1).
+Environment variables: ANTHROPIC_BASE_URL (the site Base URL above) and ANTHROPIC_API_KEY (a key from this site).
+Authentication: x-api-key: YOUR_API_KEY.
+Required headers: anthropic-version: 2023-06-01 and content-type: application/json.
+Minimum entry: POST /v1/messages with model, max_tokens, and messages.
+Exact public models: claude-fable-5, claude-fable-5-2, claude-opus-5, claude-opus-5-5, claude-sonnet-5.
+claude-fable-5-2 is available only in Max (group ID: max). Use a Max key from this site and select the model with claude --model claude-fable-5-2.
+Unknown outcomes must not trigger an automatic second request.
+
+## Grok text family
+
+Use POST /v1/chat/completions with Bearer authentication and JSON fields model and messages. Exact current model IDs: grok-4.5, grok-4.6, grok-4.7. Read route grok_text_chat in api-contract.json. Preserve request identifiers on unknown outcomes and never automatically submit twice.
+
+## Grok video family
+
+Use JSON POST /v1/videos with model, prompt, seconds; save top-level id and poll GET /v1/videos/{task_id}. Exact current model IDs: grok-video-1.0-480p, grok-video-1.0-720p, grok-video-1.5-480p, grok-video-1.5-720p, grok-video-1.5-1080p. Model suffix fixes resolution; do not send resolution or duration. Only completed with an accessible video URL is success. Unknown outcomes must not trigger a second POST.
+
+## Kling video contract
+
+Base URL: https://api.yuqitoken.cn/v1
+Authentication: Authorization: Bearer YOUR_API_KEY
+Submit: POST /v1/videos
+Poll: GET /v1/videos/{task_id}
+
+Exact public model IDs:
+- kling-v2-6: Kling 2.6.
+- kling-3.0-turbo: Kling 3.0 Turbo fixed 720P.
+- kling-3.0-turbo-1080p: Kling 3.0 Turbo fixed 1080P.
+- kling-motion-control: motion transfer.
+
+Prices are published by each station's pricing page; do not infer or copy pricing between stations. For kling-v2-6 and both kling-3.0-turbo variants, send only model, prompt, and seconds. Do not send duration or resolution; the 720P and 1080P variants are separate model IDs. Motion transfer is a separate contract requiring image_url, video_url, character_orientation, mode, and seconds.
+
+After submission, preserve the returned top-level id and poll the same task. queued, pending, processing, running, and in_progress are intermediate states. Only completed with a video URL is success. failed, failure, or cancelled are failures. Unknown results and timeouts must not trigger a second submission.
+
+
+## GPT Image 2 authoritative client contract
+
+Availability is per exact model ID and must be read from api-contract.json $.image2_status.model_status. The current projection is:
+- gpt-image-2: available; action: allow_call.
+- gpt-image-2-1K-medium: available; action: allow_call.
+- gpt-image-2-2K: available; action: allow_call.
+- gpt-image-2-4K: available; action: allow_call.
+- image2: fail_closed; action: do_not_call.
+Do not execute a request for any model whose action is do_not_call, even if an example or price entry exists.
+
+This section applies only to these four exact, independent model names:
+- gpt-image-2
+- gpt-image-2-1K-medium
+- gpt-image-2-2K
+- gpt-image-2-4K
+
+Never delete, alias, rewrite, upgrade, downgrade, or silently substitute one model name for another.
+The separate synchronous model image2 is outside this section. It keeps its existing /v1/images/generations and /v1/images/edits contract with the single file field image; never apply the GPT Image 2 image[] rule to image2.
+
+Route decision:
+- Zero reference images: text-to-image. Send JSON POST https://api.yuqitoken.cn/v1/videos, save the top-level $.id, then poll GET https://api.yuqitoken.cn/v1/videos/{task_id}.
+- One to six local reference images: image-to-image. Send multipart POST https://direct-api.yuqitoken.cn/v1/images/edits and wait synchronously. Never send reference images to /v1/videos and never use /v1/images/generations for a GPT Image 2 tier model.
+
+Text-to-image JSON fields:
+- Required: model, prompt.
+- Optional: exactly one of size or aspect_ratio.
+- Forbidden: n, quality, response_format, resolution, detailLevel, aspectRatio, ratio, width, height, mask, all reference-image fields, and every unknown field.
+- The service fixes n=1 and URL output internally. Do not send either client field.
+- Do not send reference-image fields.
+
+Text-to-image example:
+curl -sS -X POST 'https://api.yuqitoken.cn/v1/videos' \
+  -H 'Authorization: Bearer YOUR_API_KEY' \
+  -H 'Content-Type: application/json' \
+  -d '{"model":"gpt-image-2-1K-medium","prompt":"Create a clean studio product image.","size":"1024x1024"}'
+
+Image-to-image multipart fields:
+- Required text parts: model, prompt.
+- Required file parts: repeat the exact field name image[] once per local image. The single-image field name image is rejected for GPT Image 2 tier models.
+- Optional: exactly one of size or aspect_ratio. Do not send both.
+- Optional text part: response_format=url (case-insensitive), or omit it; the response is always a URL.
+- Forbidden text parts: n, quality, response_format values other than url, resolution, detailLevel, aspectRatio, ratio, width, height, mask, background, moderation, output_format, output_compression, and every unknown field.
+- Do not manually set the multipart boundary; let the HTTP client generate Content-Type.
+- Do not send a JSON image array, Base64 string, URL, or local path string. Upload the actual file bytes.
+- Part order is preserved. The service assigns no product/model roles, so the prompt must explicitly bind Image 1, Image 2, and later positions to their intended roles.
+- Limits: 1-6 images, request body at most 10 MiB, image bytes at most 7 MiB, and only MIME types image/jpeg, image/png, and image/webp.
+- HEIC/HEIF, AVIF, GIF, BMP, TIFF, RAW, and every unlisted image type are rejected. The service does not silently transcode them.
+- If reference images have different aspect ratios, send one explicit supported aspect_ratio or the request can return HTTP 400.
+- Configure a client timeout of at least 600 seconds; 660 seconds is recommended.
+
+Complete two-local-image example, with product first and model/person reference second:
+curl --max-time 660 -sS -X POST 'https://direct-api.yuqitoken.cn/v1/images/edits' \
+  -H 'Authorization: Bearer YOUR_API_KEY' \
+  -F 'model=gpt-image-2-1K-medium' \
+  -F 'prompt=Image 1 is the product reference. Image 2 is the model/person reference. Put the exact product from Image 1 on the person from Image 2 while preserving product identity and person identity.' \
+  -F 'aspect_ratio=4:5' \
+  -F 'image[]=@./product.png;type=image/png' \
+  -F 'image[]=@./model-reference.png;type=image/png'
+
+Route-stable exact sizes:
+- gpt-image-2-1K-medium: 1024x1024.
+- gpt-image-2-2K: 2048x2048.
+- gpt-image-2-4K: 2880x2880.
+
+Supported aspect_ratio values: 21:9, 16:9, 5:4, 4:3, 3:2, 1:1, 4:5, 3:4, 2:3, 9:16.
+
+Successful synchronous edit response: HTTP 200 with the result URL at $.data[0].url. Download it promptly.
+
+Error and recovery rules:
+- HTTP 400/413/415/422: fix the request and preserve the original error body; do not retry the unchanged request.
+- If an original task_id exists, query only GET https://api.yuqitoken.cn/v1/videos/{task_id}. Never submit a second paid request while the original outcome is unknown.
+
+## GPT Image 2.5 authoritative client contract
+
+Base URL: https://api.yuqitoken.cn
+Authentication: Authorization: Bearer YOUR_API_KEY
+
+Exact public model IDs:
+- gpt-image-2.5
+- gpt-image-2.5-flare-1k
+- gpt-image-2.5-flare-2k
+- gpt-image-2.5-flare-4k
+- gpt-image-2.5-sunburst-1k
+- gpt-image-2.5-sunburst-2k
+- gpt-image-2.5-sunburst-4k
+
+The generic names gpt-image-2.5-flare and gpt-image-2.5-sunburst are not public model IDs. Never remove the 1k, 2k, or 4k suffix.
+
+Three fixed client routes:
+2. Synchronous text-to-image: JSON POST https://api.yuqitoken.cn/v1/images/generations. Keep the HTTP connection open and read $.data[].url directly. Do not poll.
+3. Synchronous image-to-image: multipart POST https://direct-api.yuqitoken.cn/v1/images/edits. Repeat the exact file field image[] for 1-9 uploaded images, wait for $.data[].url directly, and do not poll.
+
+Fixed parameter rules:
+- n must equal 1. Never send n=4.
+- size and aspect_ratio are mutually exclusive. Text-to-image may omit both and use the service default.
+- aspect_ratio must be an exact ASCII WIDTH:HEIGHT string from the model-specific allowlist below. Do not send decimals, spaces, Unicode punctuation, or aliases, and do not expect the service to normalize unsupported ratios.
+- Base gpt-image-2.5 size values: 1024x1024, 1536x1024, 1536x864, 1536x1152, 1152x1536, 1280x1024, 1024x1280, 1536x656, 1024x1536, auto.
+- Base gpt-image-2.5 aspect_ratio values: 1:1, 5:4, 9:16, 21:9, 16:9, 3:2, 4:3, 4:5, 3:4, 2:3.
+- The six K-tier models support the same aspect_ratio values plus 7:6. Their size must be WIDTHxHEIGHT with positive dimensions divisible by 16, longest edge at most 3840, long-to-short ratio at most 3:1, and total pixels within 655360-1048576 for 1K, 655360-4194304 for 2K, or 655360-8294400 for 4K.
+- Image-to-image may omit both size and aspect_ratio only when all reference images have the same inspectable ratio. Otherwise the service returns HTTP 400 size_required; fix the original request and do not auto-resubmit it.
+- Square tier sizes are 1K=1024x1024, 2K=2048x2048, and 4K=2880x2880.
+- Image-to-image accepts actual multipart file uploads only. Do not send a JSON image array, Base64, image URL, or local path string.
+- Image-to-image response_format may be omitted; if present, it must equal url.
+- The separate synchronous model image2 keeps its single file field image. Never apply image[] to image2, and never apply image to GPT Image 2.5.
+- One business request permits one generation POST. On timeout, disconnect, 408, 429, 5xx, or any unknown outcome, preserve identifiers and timestamps. Poll only an existing asynchronous task; never automatically submit a second POST.
+
+
+## Selected models 2026-10-20-current-listings-g622-r4
+
+- doubao-seedream-5-0-flash: 张; POST /v1/images/generations, POST /v1/images/edits; api-contract.json routes.selected_doubao_seedream_5_0_flash
+- doubao-seedream-5-0-pro: 张; POST /v1/images/generations, POST /v1/images/edits; api-contract.json routes.selected_doubao_seedream_5_0_pro
+- gemini-3.8-flash: Token; POST /v1/chat/completions; api-contract.json routes.selected_gemini_3_8_flash
+- gemini-3.8-flash-high: Token; POST /v1/chat/completions; api-contract.json routes.selected_gemini_3_8_flash_high
+- gemini-4-argon: Token; POST /v1/chat/completions; api-contract.json routes.selected_gemini_4_argon
+- gemini-4-argon-high: Token; POST /v1/chat/completions; api-contract.json routes.selected_gemini_4_argon_high
+- gemini-stt: 分钟; POST /v1/audio/transcriptions; api-contract.json routes.selected_gemini_stt
+- gemini-tts: 千字符; POST /v1/audio/speech; api-contract.json routes.selected_gemini_tts
+- grok-imagine-image: 张; POST /v1/images/generations, POST /v1/images/edits; api-contract.json routes.selected_grok_imagine_image
+- grok-imagine-image-2.0: 张; POST /v1/images/generations, POST /v1/images/edits; api-contract.json routes.selected_grok_imagine_image_2_0
+- lyria-3-pro: 次; POST /v1/music, GET /v1/music/{task_id}; api-contract.json routes.selected_lyria_3_pro
+- lyria-3.5: 次; POST /v1/music, GET /v1/music/{task_id}; api-contract.json routes.selected_lyria_3_5
+- midjourney-1k: 次; POST /v1/images/generations, GET /v1/images/generations/{task_id}, POST /v1/images/edits, GET /v1/images/edits/{task_id}; api-contract.json routes.selected_midjourney_1k
+- midjourney-2k: 次; POST /v1/images/generations, GET /v1/images/generations/{task_id}, POST /v1/images/edits, GET /v1/images/edits/{task_id}; api-contract.json routes.selected_midjourney_2k
+- mm3-minimax-h3-2k: 次; POST /v1/videos, GET /v1/videos/{task_id}; api-contract.json routes.selected_mm3_minimax_h3_2k
+- mm4-minimax-h3-2k: 次; POST /v1/videos, GET /v1/videos/{task_id}; api-contract.json routes.selected_mm4_minimax_h3_2k
+- sd16-seedance-2.0: 次; POST /v1/videos, GET /v1/videos/{task_id}; api-contract.json routes.selected_sd16_seedance_2_0
+- sd16-seedance-2.0-fast: 次; POST /v1/videos, GET /v1/videos/{task_id}; api-contract.json routes.selected_sd16_seedance_2_0_fast
+- sd16-seedance-2.0-mini: 次; POST /v1/videos, GET /v1/videos/{task_id}; api-contract.json routes.selected_sd16_seedance_2_0_mini
+- sd17-seedance-2.0: 次; POST /v1/videos, GET /v1/videos/{task_id}; api-contract.json routes.selected_sd17_seedance_2_0
+- sd17-seedance-2.0-2: 次; POST /v1/videos, GET /v1/videos/{task_id}; api-contract.json routes.selected_sd17_seedance_2_0_2
+- sd17-seedance-2.0-3: 次; POST /v1/videos, GET /v1/videos/{task_id}; api-contract.json routes.selected_sd17_seedance_2_0_3
+- sd17-seedance-2.5-2: 次; POST /v1/videos, GET /v1/videos/{task_id}; api-contract.json routes.selected_sd17_seedance_2_5_2
+- seedream-5.0-pro-x: 张; POST /v1/images/generations, POST /v1/images/edits; api-contract.json routes.selected_seedream_5_0_pro_x
+- suno: 次; POST /v1/music, GET /v1/music/{task_id}; api-contract.json routes.selected_suno
+Full prices, parameters and results: https://docs.yuqitoken.cn/#selected-models-20261017. Unknown generation results never auto-resubmit.
+
+## Seedance 2.0 Fast (doubao-seedance-2-0-fast-260128)
+
+Documentation: https://docs.yuqitoken.cn/#seedance-fast-260128
+Authentication: Authorization: Bearer RELAY_API_KEY; create Content-Type: application/json.
+POST /v1/videos: {"model": "doubao-seedance-2-0-fast-260128", "prompt": "阳光照在窗台上", "duration": 4, "resolution": "480p"}
+duration: required integer 4–15; resolution: 480p or 720p (default); aspect_ratio: 16:9, 9:16, 1:1, 21:9, 4:3, 3:4.
+Reference limits: reference_image_urls 9; reference_videos 3; reference_audios 3. Audio requires reference image or video. first_image_url and last_image_url must be paired and cannot be combined with reference materials. URLs: HTTPS or valid asset://.
+Poll GET /v1/videos/{task_id} using the returned id and the original site token.
+
+## GPT Luna retirement (2026-11-20)
+
+gpt-5.6-luna and gpt-6-luna: listed in the current catalog.
+
+## MiniMax H3 (mm5-minimax-h3)
+Availability: paused for new orders; check the site's model catalog before submitting a new request.
+Minimum request: {"model": "mm5-minimax-h3", "prompt": "温暖的午后，阳光洒在窗台上。"}
+Duration: 4-15 seconds, default 5. Billing is per video by resolution; duration does not affect the price. Aspect ratios: adaptive, 21:9, 16:9, 4:3, 1:1, 3:4, 9:16.
+References: image/video/audio max 9/3/3, total max 12; audio-only unsupported; first/last frame constraints apply. Unknown result: query original task only.
+
+
+## Kling 4
+Models: kling-4.0 (720p default or 1080p, 3–30 seconds) and kling-4.0-flash (720p, 3–20 seconds).
+POST /v1/videos with JSON model, prompt, resolution and duration or seconds. Default duration 5 seconds; both duration fields must agree when supplied.
+Video input and Flash 1080p return HTTP 400. Poll GET /v1/videos/{task_id}; download GET /v1/videos/{task_id}/content using the original site token.
+Pricing: https://console.yuqitoken.cn/pricing
+
+
+## Current catalog templates
+Chat: POST /v1/chat/completions; fields model, messages, max_tokens, stream. Models: LongCat-2.5, agnes-3.0-flash, as-gemini-3.1-pro-preview, as-gemini-3.6-flash, as-gemini-3.8-flash, as-gemini-4-argon, as-gemini-4-carbon, as-gemini-4-hydrogen, codex-auto-review, deepseek-v4-flash, deepseek-v4-flash-0731, deepseek-v4-flash-vision, deepseek-v4-pro, deepseek-v4-pro-0813, deepseek-v4.1-flash, deepseek-v4.1-flash-1017, gemini-3-flash, gemini-3.1-flash-lite, gemini-3.1-pro-preview, gemini-3.5-flash, gemini-3.5-flash-lite, gemini-3.6-flash, gemini-3.7-flash, gemini-3.8-flash, gemini-4-argon, glm-5.1, glm-5.2, glm-5.3, glm-5.3-flash, glm-5.3-flashx, glm-5.4, gpt-5.5, gpt-5.6-luna, gpt-5.6-sol, gpt-5.6-terra, gpt-6-astra, gpt-6-luna, gpt-6-sol, gpt-6.1-sol, gpt-6.1-terra, gpt-6.2-astra, gpt-6.2-sol, hy3, hy4, kimi-k2.5, kimi-k2.6, kimi-k2.7-code, kimi-k2.8-code, kimi-k2.8-preview, kimi-k3, kimi-k3.1-pro, kimi-k3.1-pro-highspeed, mimo-v2.5-pro, mimo-v2.6-flash, mimo-v2.6-pro, minimax-m2.5, minimax-m2.7, minimax-m2.7-highspeed, minimax-m3, minimax-m3.1-flash, mu1-muse-chat, mu1-muse-invite, mu1-muse-live, nemotron-3-ultra, nemotron-3.5-lightning, qwen3.7-max, qwen3.7-plus, qwen3.8-27b, qwen3.8-flash, qwen3.8-max, qwen4-max, sensenova-6.8-flash-lite, step-3.7-flash, step-5
+Embeddings: POST /v1/embeddings; fields model, input. Models: text-embedding-3-large, text-embedding-3-small, text-embedding-ada-002, text-embedding-v4
+Images: POST /v1/images/generations. Models: Z-Image-Turbo, doubao-seedream-5-0-lite-x, doubao-seedream-5-5, mu1-muse-image; size and resolution constraints are in api-contract.json.
+Audio: mimo-v2.5-asr and mimo-v2.5-tts use POST /v1/chat/completions; ASR uses input_audio, TTS requires an assistant role and returns audio.
+Pricing: https://console.yuqitoken.cn/pricing
+
+Pricing: https://console.yuqitoken.cn/pricing
+
+
+## Current image and video models
+POST /v1/images/generations: model, prompt. Models: flux-3-image-1.5k, flux-3-image-1k, flux-3-image-2k, flux-3-image-4k, flux-3-image-768sq, flux-3-klein-1k, flux-3-klein-2k, flux-3-klein-4k, gpt-image-2.6, gpt-image-2.6-flare, gpt-image-2.6-flare-1k, gpt-image-2.6-flare-2k, gpt-image-2.6-flare-4k, gpt-image-2.6-sunburst, gpt-image-2.6-sunburst-1k, gpt-image-2.6-sunburst-2k, gpt-image-2.6-sunburst-4k, gpt-image-2.6-x
+POST /v1/videos: model, prompt, integer duration 2–30 seconds; poll GET /v1/videos/{task_id} using returned id. Models: wan3.0-video-1080p, wan3.0-video-480p, wan3.0-video-720p
+
+
+## Video submission
+POST /v1/videos JSON model, prompt, n and seconds; models: gemini-omni-1.2-flash, omni-fast, omni-fast-no-water.
+
+## Video-to-video (public model IDs)
+POST /v1/videos (reference polling GET /v1/videos/{task_id}); models: omni-v2v, omni-v2v-no-water.
+Fields: model, prompt, optional aspect_ratio, duration (4-15), reference_image_urls (max 5), reference_videos (max 2).
+
+## Seedream 5.0 Lite (personal site only)
+Models: doubao-seedream-5-0-lite
+POST /v1/images/generations and POST /v1/images/edits (reference polling GET .../generations/{task_id} or .../edits/{task_id}).
+
+## 3D Generation Models (public endpoint)
+Models: tripo3d-p1, tripo3d-p2, tripo3d-v3.1
+POST /v1/3d/generations -> GET /v1/3d/generations/{id} (object=threed.generation; statuses: queued, in_progress, completed, failed).
+Retry safety: send Idempotency-Key header and keep it unchanged across retries.
+Downloads: completed data[].url provides a 15-minute signed site URL for GLB/FBX (no API key needed; re-query task if expired).
+Capabilities: text-to-3D, image-to-3D, and multi-view (p1: face limit; p2: quad mesh; v3.1: geometry quality, quad mesh, part splitting).
+
+## Rerank (qwen3-rerank)
+POST /v1/rerank (do NOT use /v1/chat/completions); required fields: model, query, documents. Models: qwen3-rerank.
+
+## Midjourney Image Models
+Endpoints: POST /v1/images/generations, POST /v1/images/edits (polling GET .../generations/{task_id} or .../edits/{task_id}).
+- mj2-midjourney: params [model*, prompt*, n, size, response_format, async, images]
+- mj2-midjourney-blend: params [model*, prompt*, n, size, response_format, async, images]
+- mj2-midjourney-describe: params [model*, prompt*, n, response_format, async, images]
+
+## Muse ASR
+POST /v1/audio/transcriptions (multipart/form-data); model: mu1-muse-asr; params [model*, file*, language, prompt, response_format, temperature].
+
+## Video & Podcast Contracts (21 models)
+POST /v1/videos -> GET /v1/videos/{task_id}. Use exact public model IDs below:
+- gf1-gemini-omni-1.2-flash: params [model*, prompt*, aspect_ratio, duration, resolution, seed, reference_image_urls, reference_videos, first_image_url, last_image_url]; example {"model": "gf1-gemini-omni-1.2-flash", "prompt": "海边灯塔的清晨"}
+- gf1-gemini-omni-flash: params [model*, prompt*, aspect_ratio, duration, resolution, reference_image_urls, reference_videos]; example {"model": "gf1-gemini-omni-flash", "prompt": "海边灯塔的清晨"}
+- mu1-muse-podcast: params [model*, prompt*, duration, language, speakers, voices]; example {"model": "mu1-muse-podcast", "prompt": "海边灯塔的清晨"}
+- mu1-muse-video: params [model*, prompt*, aspect_ratio, camera_movement, custom_skill, custom_style, duration, mute_voice, negative_prompt, script, seed, skill_preset, style, style_preset, reference_image_urls, first_image_url, last_image_url]; example {"model": "mu1-muse-video", "prompt": "海边灯塔的清晨"}
+- mu1-muse-video-20s: params [model*, prompt*, aspect_ratio, camera_movement, custom_skill, custom_style, duration, mute_voice, negative_prompt, script, seed, skill_preset, style, style_preset, reference_image_urls, reference_videos, first_image_url, last_image_url]; example {"model": "mu1-muse-video-20s", "prompt": "海边灯塔的清晨"}
+- mu1-muse-video-30s: params [model*, prompt*, aspect_ratio, camera_movement, custom_skill, custom_style, duration, mute_voice, negative_prompt, script, seed, skill_preset, style, style_preset, reference_image_urls, reference_videos, first_image_url, last_image_url]; example {"model": "mu1-muse-video-30s", "prompt": "海边灯塔的清晨"}
+- mu1-muse-video-40s: params [model*, prompt*, aspect_ratio, camera_movement, custom_skill, custom_style, duration, mute_voice, negative_prompt, script, seed, skill_preset, style, style_preset, reference_image_urls, reference_videos, first_image_url, last_image_url]; example {"model": "mu1-muse-video-40s", "prompt": "海边灯塔的清晨"}
+- mu1-muse-video-50s: params [model*, prompt*, aspect_ratio, camera_movement, custom_skill, custom_style, duration, mute_voice, negative_prompt, script, seed, skill_preset, style, style_preset, reference_image_urls, reference_videos, first_image_url, last_image_url]; example {"model": "mu1-muse-video-50s", "prompt": "海边灯塔的清晨"}
+- mu1-muse-video-60s: params [model*, prompt*, aspect_ratio, camera_movement, custom_skill, custom_style, duration, mute_voice, negative_prompt, script, seed, skill_preset, style, style_preset, reference_image_urls, reference_videos, first_image_url, last_image_url]; example {"model": "mu1-muse-video-60s", "prompt": "海边灯塔的清晨"}
+- sd7-seedance-2.0-720p: params [model*, prompt*, aspect_ratio, duration, generate_audio, resolution, reference_image_urls, reference_videos, reference_audios]; example {"model": "sd7-seedance-2.0-720p", "prompt": "海边灯塔的清晨"}
+- sd7-seedance-2.0-1080p: params [model*, prompt*, aspect_ratio, duration, generate_audio, resolution, reference_image_urls, reference_videos, reference_audios]; example {"model": "sd7-seedance-2.0-1080p", "prompt": "海边灯塔的清晨"}
+- sd10-seedance-2.0-fast: params [model*, prompt*, aspect_ratio, duration, resolution, reference_image_urls, reference_videos, reference_audios]; example {"model": "sd10-seedance-2.0-fast", "prompt": "海边灯塔的清晨"}
+- sd16-seedance-2.5-4: params [model*, prompt*, aspect_ratio, duration, generate_audio, resolution, reference_image_urls, reference_videos, reference_audios]; example {"model": "sd16-seedance-2.5-4", "prompt": "海边灯塔的清晨"}
+- sd17-seedance-2.5-6: params [model*, prompt*, aspect_ratio, duration, resolution, reference_image_urls, reference_videos, reference_audios]; example {"model": "sd17-seedance-2.5-6", "prompt": "海边灯塔的清晨"}
+- sd21-seedance-2.5-3: params [model*, prompt*, aspect_ratio, duration*, resolution*, reference_image_urls, reference_videos, reference_audios, first_image_url, last_image_url]; example {"model": "sd21-seedance-2.5-3", "duration": 5, "resolution": "720p", "prompt": "海边灯塔的清晨"}
+- sd23-seedance-2.5: params [model*, prompt*, aspect_ratio*, duration*, resolution, reference_image_urls]; example {"model": "sd23-seedance-2.5", "aspect_ratio": "16:9", "duration": 5, "prompt": "海边灯塔的清晨"}
+- sd23-seedance-2.5-pro: params [model*, prompt*, aspect_ratio*, duration*, resolution, reference_image_urls, reference_audios]; example {"model": "sd23-seedance-2.5-pro", "aspect_ratio": "16:9", "duration": 5, "prompt": "海边灯塔的清晨"}
+- sd26-seedance-2.5: params [model*, prompt*, aspect_ratio, duration, resolution, reference_image_urls, reference_videos, reference_audios]; example {"model": "sd26-seedance-2.5", "prompt": "海边灯塔的清晨"}
+- sd26-seedance-2.5-flash: params [model*, prompt*, aspect_ratio, duration, resolution, reference_image_urls, reference_videos, reference_audios]; example {"model": "sd26-seedance-2.5-flash", "prompt": "海边灯塔的清晨"}
+- wan8-wan3.0: params [model*, prompt*, aspect_ratio*, duration*, resolution, reference_image_urls, reference_videos, reference_audios, first_image_url, last_image_url]; example {"model": "wan8-wan3.0", "aspect_ratio": "16:9", "duration": 5, "prompt": "海边灯塔的清晨"}
+- wan8-wan3.0-2: params [model*, prompt*, aspect_ratio*, duration*, resolution, reference_image_urls, reference_videos, reference_audios, first_image_url, last_image_url]; example {"model": "wan8-wan3.0-2", "aspect_ratio": "16:9", "duration": 5, "prompt": "海边灯塔的清晨"}
+
+## Personal live catalog inventory
+Enabled models: LongCat-2.5, as-gemini-3.1-pro-preview, as-gemini-3.6-flash, as-gemini-3.8-flash, as-gemini-4-argon, as-gemini-4-carbon, as-gemini-4-hydrogen, claude-fable-5, claude-fable-5-2, claude-opus-5, claude-opus-5-5, claude-sonnet-5, codex-auto-review, deepseek-v4-flash, deepseek-v4-flash-0731, deepseek-v4-flash-vision, deepseek-v4-pro, deepseek-v4-pro-0813, deepseek-v4.1-flash, deepseek-v4.1-flash-1017, doubao-seedream-5-0-pro, doubao-seedream-5-5, flux-3-image-1.5k, flux-3-image-1k, flux-3-image-2k, flux-3-image-4k, flux-3-image-768sq, flux-3-klein-1k, flux-3-klein-2k, flux-3-klein-4k, gemini-3.1-pro-preview, gemini-3.5-flash, gemini-3.5-flash-lite, gemini-3.6-flash, gemini-3.7-flash, gemini-3.8-flash, gemini-4-argon, gemini-omni-1.2-flash, gemini-stt, gemini-tts, gf1-gemini-omni-1.2-flash, gf1-gemini-omni-flash, glm-5.1, glm-5.2, glm-5.3, glm-5.3-flash, glm-5.3-flashx, glm-5.4, gpt-5.6-sol, gpt-5.6-terra, gpt-6-astra, gpt-6-luna, gpt-6-sol, gpt-6.1-sol, gpt-6.1-terra, gpt-6.2-astra, gpt-6.2-sol, gpt-image-2, gpt-image-2-1K-medium, gpt-image-2-2K, gpt-image-2-4K, gpt-image-2.5, gpt-image-2.5-flare-1k, gpt-image-2.5-flare-2k, gpt-image-2.5-flare-4k, gpt-image-2.5-sunburst-1k, gpt-image-2.5-sunburst-2k, gpt-image-2.5-sunburst-4k, gpt-image-2.6, gpt-image-2.6-flare, gpt-image-2.6-flare-1k, gpt-image-2.6-flare-2k, gpt-image-2.6-flare-4k, gpt-image-2.6-sunburst, gpt-image-2.6-sunburst-1k, gpt-image-2.6-sunburst-2k, gpt-image-2.6-sunburst-4k, gpt-image-2.6-x, grok-4.5, grok-4.6, grok-4.7, grok-imagine-image, grok-imagine-image-2.0, grok-video-1.0-480p, grok-video-1.0-720p, grok-video-1.5-1080p, grok-video-1.5-480p, grok-video-1.5-720p, hy4, image2, kimi-k2.5, kimi-k2.6, kimi-k2.7-code, kimi-k2.8-code, kimi-k2.8-preview, kimi-k3, kimi-k3.1-pro, kimi-k3.1-pro-highspeed, kling-3.0-turbo, kling-3.0-turbo-1080p, kling-4.0, kling-4.0-flash, kling-motion-control, kling-v2-6, lyria-3-pro, lyria-3.5, mimo-v2.5-asr, mimo-v2.5-pro, mimo-v2.5-tts, mimo-v2.6-flash, mimo-v2.6-pro, minimax-m2.5, minimax-m2.7, minimax-m3, minimax-m3.1-flash, mj2-midjourney, mj2-midjourney-blend, mj2-midjourney-describe, mm5-minimax-h3, mu1-muse-asr, mu1-muse-chat, mu1-muse-image, mu1-muse-invite, mu1-muse-live, mu1-muse-podcast, mu1-muse-video, mu1-muse-video-20s, mu1-muse-video-30s, mu1-muse-video-40s, mu1-muse-video-50s, mu1-muse-video-60s, nano_banana_2, nano_banana_2-2K, nano_banana_2-4K, nano_banana_pro-1K, nano_banana_pro-2K, nano_banana_pro-4K, nemotron-3-ultra, nemotron-3.5-lightning, omni-fast, omni-fast-no-water, omni-v2v, omni-v2v-no-water, qwen-image-3.0, qwen-image-3.0-pro, qwen-image-3.0-pro-1K, qwen3-rerank, qwen3.7-max, qwen3.8-flash, qwen3.8-max, qwen4-max, qwen4-max-stable, sd16-seedance-2.5-4, sd17-seedance-2.0, sd26-seedance-2.5, sd26-seedance-2.5-flash, sd7-seedance-2.0-1080p, sd7-seedance-2.0-720p, sensenova-6.8-flash-lite, step-3.7-flash, step-5, text-embedding-v4, tripo3d-p1, tripo3d-p2, tripo3d-v3.1, wan3.0-video-1080p, wan3.0-video-480p, wan3.0-video-720p
+Pricing: https://console.yuqitoken.cn/pricing
+<!-- end personal live catalog -->
