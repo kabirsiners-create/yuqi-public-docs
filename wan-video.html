@@ -2,5 +2,9 @@
 Authorization: Bearer YOUR_API_KEY
 Content-Type: application/json
 
-{"model":"wan3.0-video-720p","prompt":"一艘船驶过湖面","duration":8}</code></pre><h2>查询任务</h2><pre><code>GET https://api.yuqitoken.cn/v1/videos/{task_id}
+{"model":"wan3.0-video-720p","prompt":"一艘船驶过湖面","duration":8}</code></pre><h2>参考视频</h2><p>提交 Wan 3.0 时可通过 <code>reference_videos</code>（公网可访问的视频 URL 数组，最多 5 段）传入参考视频，并必须同时填写整数 <code>reference_video_seconds</code>（各段参考视频实际时长分别向上取整后的总秒数）。</p><ul><li><strong>计费方式</strong>：总计费秒数 = 输出 <code>duration</code> + <code>reference_video_seconds</code>，按所选分辨率档的每秒标准费率一并计费；不传参考视频时仍只按 <code>duration</code> 计费。</li><li><strong>时长校验与上限</strong>：服务端会实测各段参考视频时长并向上取整求和。未填写 <code>reference_video_seconds</code>，或实际总秒数大于填写值时，接口返回 HTTP 400 且不扣费。为保证线路兼容，参考视频总时长上限为 15 秒（超出 15 秒将返回 HTTP 400）。</li><li><strong>不支持字段</strong>：当前暂不支持 <code>file_url</code> 与 <code>link_url</code>，传入将返回 HTTP 400。</li></ul><pre><code>POST https://api.yuqitoken.cn/v1/videos
+Authorization: Bearer YOUR_API_KEY
+Content-Type: application/json
+
+{"model":"wan3.0-video-480p","prompt":"参考视频中的角色在雨中奔跑","duration":5,"reference_videos":["https://example.com/ref.mp4"],"reference_video_seconds":3}</code></pre><h2>查询任务</h2><pre><code>GET https://api.yuqitoken.cn/v1/videos/{task_id}
 Authorization: Bearer YOUR_API_KEY</code></pre></main></body></html>
