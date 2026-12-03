@@ -7661,9 +7661,10 @@
   },
   "autosync_live_catalog": {
     "pricing_page": "https://console.yuqitoken.cn/pricing",
-    "model_count": 168,
+    "model_count": 169,
     "models": [
       "LongCat-2.5",
+      "agnes-3.0-flash",
       "as-gemini-3.1-pro-preview",
       "as-gemini-3.6-flash",
       "as-gemini-3.8-flash",
