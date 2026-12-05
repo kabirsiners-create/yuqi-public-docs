@@ -154,12 +154,12 @@ Fixed parameter rules:
 - Square tier sizes are 1K=1024x1024, 2K=2048x2048, and 4K=2880x2880.
 - Quality for the six K-tier models (gpt-image-2.5-flare-1k/2k/4k, gpt-image-2.5-sunburst-1k/2k/4k):
   - Standard tier (1x): quality=low, medium, high, or omitted (defaults to high); all three share the same standard price.
-  - Ultra tier (2x): quality=xhigh or max (billed at 2x standard price).
+  - Ultra tier (2x): quality=xhigh or max (billed at 2x standard price; quality=max 当前按 xhigh 出图，价格不变).
   - Any other value returns HTTP 400 with no charge. Base gpt-image-2.5 does not support quality.
 - Supported ratios and custom sizes (six K-tier models): aspect_ratio supports 1:1, 9:16, 16:9, 3:4, 4:3, 2:3, 3:2 (plus 5:4, 4:5, 21:9, 7:6), or 16px-aligned WIDTHxHEIGHT with longest edge <= 3840 and aspect ratio <= 3:1.
 - Example (text-to-image JSON with xhigh): POST https://api.yuqitoken.cn/v1/images/generations {"model":"gpt-image-2.5-sunburst-4k","prompt":"...","aspect_ratio":"9:16","quality":"xhigh","n":1}
 - Example (image-to-image multipart with high and 9:16): POST https://direct-api.yuqitoken.cn/v1/images/edits -F model=gpt-image-2.5-sunburst-4k -F aspect_ratio=9:16 -F quality=high -F image[]=@./reference.png -F response_format=url
-- FAQ (small Chinese text on posters): If small Chinese text has typos, start with default high (standard tier); if still insufficient, pass quality=xhigh (2x); for very dense or tiny text, generate a clean base image and overlay typography in post-production.
+- FAQ (small Chinese text on posters): Prefer official-direct (-o) models first (e.g. gpt-image-2.5-sunburst-o, gpt-image-2.6-sunburst-o) for clean typography; if you need 4K K-tier, start with default high (standard tier), then quality=xhigh (2x; max 当前按 xhigh 出图，价格不变); for very dense or tiny text, generate a clean base image and overlay typography in post-production.
 - Two-tier reference pricing (default group; live pricing page: https://console.yuqitoken.cn/pricing):
   - gpt-image-2.5-flare-1k: standard=1.30 quota units (~0.59 RMB/img), ultra(xhigh/max (max currently renders using xhigh))=2.60 quota units (~1.17 RMB/img)
   - gpt-image-2.5-flare-2k: standard=1.36 quota units (~0.61 RMB/img), ultra(xhigh/max)=2.72 quota units (~1.22 RMB/img)
@@ -238,6 +238,16 @@ Pricing: https://console.yuqitoken.cn/pricing
 
 Pricing: https://console.yuqitoken.cn/pricing
 
+
+
+## GPT Image Official-Direct Models (-o, quality-first) & 2.6 K-tier max note
+Models: gpt-image-2-o, gpt-image-2.5-flare-o, gpt-image-2.5-sunburst-o, gpt-image-2.6-flare-o, gpt-image-2.6-sunburst-o.
+Positioning: 官方直连·画质优先，最大约 1536 像素，按实际用量计费 (live pricing: https://console.yuqitoken.cn/pricing).
+Quality options: gpt-image-2-o supports auto/low/medium/high; the four 2.5/2.6 -o models support auto/low/medium/high/xhigh/max.
+Text-to-image example: POST https://api.yuqitoken.cn/v1/images/generations {"model":"gpt-image-2.5-sunburst-o","prompt":"...","size":"1024x1536","quality":"high","n":1}
+Image-to-image example: POST https://direct-api.yuqitoken.cn/v1/images/edits -F model=gpt-image-2.5-sunburst-o -F prompt=... -F size=1024x1536 -F quality=high -F image=@./reference.png
+Selection guide: choose official-direct (-o) when text accuracy and clean image details matter most (up to ~1536px); choose K-tier (1k/2k/4k) when you need 4K large images.
+GPT Image 2.5 & 2.6 K-tier quality=max note: for gpt-image-2.5-{flare,sunburst}-{1k,2k,4k}, gpt-image-2.6-{flare,sunburst}-{1k,2k,4k}, and gpt-image-2.6-x, quality=max currently renders as xhigh with no price change (当前按 xhigh 出图，价格不变).
 
 ## Current image and video models
 POST /v1/images/generations: model, prompt. Models: flux-3-image-1.5k, flux-3-image-1k, flux-3-image-2k, flux-3-image-4k, flux-3-image-768sq, flux-3-klein-1k, flux-3-klein-2k, flux-3-klein-4k, gpt-image-2.6, gpt-image-2.6-flare, gpt-image-2.6-flare-1k, gpt-image-2.6-flare-2k, gpt-image-2.6-flare-4k, gpt-image-2.6-sunburst, gpt-image-2.6-sunburst-1k, gpt-image-2.6-sunburst-2k, gpt-image-2.6-sunburst-4k, gpt-image-2.6-x

@@ -282,7 +282,9 @@
             "xhigh",
             "max"
           ],
-          "billing_multiplier": "2x"
+          "billing_multiplier": "2x",
+          "max_effective_quality": "xhigh",
+          "max_note": "quality=max 当前按 xhigh 出图，价格不变"
         }
       },
       "billing_multiplier": {
@@ -320,7 +322,7 @@
           }
         }
       },
-      "faq_small_chinese_text": "海报里中文小字多、出现错字怎么办：先用默认 high（标准档同价），还不够就传 quality=xhigh（超高档 2 倍价）；字特别多、字号特别小的，建议后期叠字。",
+      "faq_small_chinese_text": "海报里中文小字多、出现错字怎么办：优先使用官方直连型号（如 gpt-image-2.5-sunburst-o、gpt-image-2.6-sunburst-o，画质优先、文字更准）；如需 4K 大图走 K 档，先用默认 high（标准档同价），还不够清晰再传 quality=xhigh（超高档 2 倍价，max 当前按 xhigh 出图、价格不变）；字特别多、字号特别小的，建议出底图后后期叠字。",
       "two_tier_pricing_reference": {
         "pricing_page": "https://console.yuqitoken.cn/pricing",
         "default_group_models": {
@@ -362,8 +364,8 @@
           }
         }
       },
-      "note": "Standard tier: low/medium/high or omitted (defaults to high, same price). Ultra tier: xhigh/max (2x standard price). Other values return HTTP 400 with no charge. Base gpt-image-2.5 does not support quality. Note: max currently renders using xhigh (same 2x price).",
-      "max_note": "max currently renders using xhigh (same 2x tier price)"
+      "note": "Standard tier: low/medium/high or omitted (defaults to high, same price). Ultra tier: xhigh/max (2x standard price; quality=max 当前按 xhigh 出图，价格不变). Other values return HTTP 400 with no charge. Base gpt-image-2.5 does not support quality.",
+      "max_note": "quality=max 当前按 xhigh 出图，价格不变"
     }
   },
   "async_polling": {
@@ -7273,6 +7275,99 @@
       },
       "notes": "请直接在 model 字段填写上述公开调用名，查询接口须与原提交任务配合使用。",
       "price_page": "https://console.yuqitoken.cn/pricing"
+    },
+    "gpt_image_official_o_20261205": {
+      "models": [
+        "gpt-image-2-o",
+        "gpt-image-2.5-flare-o",
+        "gpt-image-2.5-sunburst-o",
+        "gpt-image-2.6-flare-o",
+        "gpt-image-2.6-sunburst-o"
+      ],
+      "summary": "官方直连·画质优先，最大约 1536 像素，按实际用量计费",
+      "billing_mode": "usage_tokens",
+      "pricing_page": "https://console.yuqitoken.cn/pricing",
+      "quality_by_model": {
+        "gpt-image-2-o": [
+          "auto",
+          "low",
+          "medium",
+          "high"
+        ],
+        "gpt-image-2.5-flare-o": [
+          "auto",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "gpt-image-2.5-sunburst-o": [
+          "auto",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "gpt-image-2.6-flare-o": [
+          "auto",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "gpt-image-2.6-sunburst-o": [
+          "auto",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      },
+      "endpoints": [
+        {
+          "method": "POST",
+          "path": "/v1/images/generations",
+          "content_type": "application/json"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/images/edits",
+          "content_type": "multipart/form-data"
+        }
+      ],
+      "examples": {
+        "text_to_image": {
+          "method": "POST",
+          "url": "https://api.yuqitoken.cn/v1/images/generations",
+          "body": {
+            "model": "gpt-image-2.5-sunburst-o",
+            "prompt": "竖版黑金高端发布会邀请函海报，主标题清晰锐利，两侧细腻水墨烟雾",
+            "size": "1024x1536",
+            "quality": "high",
+            "n": 1
+          }
+        },
+        "image_to_image": {
+          "method": "POST",
+          "url": "https://direct-api.yuqitoken.cn/v1/images/edits",
+          "content_type": "multipart/form-data",
+          "fields": {
+            "model": "gpt-image-2.5-sunburst-o",
+            "prompt": "保留品牌主视觉，生成高清竖版活动邀请函海报，中文文字清晰无错字",
+            "size": "1024x1536",
+            "quality": "high",
+            "image": "@./reference.png"
+          }
+        }
+      },
+      "selection_guide": {
+        "official_direct_o": "要字准、画面干净（海报中文小字、细腻细节）选官方直连（-o 型号），最大约 1536 像素、按实际用量计费",
+        "k_tier": "要 4K 大图（如 2880x2880、2160x3840）选 K 档（1k/2k/4k）"
+      }
     }
   },
   "constraints": {
@@ -7952,5 +8047,130 @@
       "wan3.0-video-480p",
       "wan3.0-video-720p"
     ]
+  },
+  "gpt_image_2_6_k_tier_quality": {
+    "applies_to": [
+      "gpt-image-2.6-flare-1k",
+      "gpt-image-2.6-flare-2k",
+      "gpt-image-2.6-flare-4k",
+      "gpt-image-2.6-sunburst-1k",
+      "gpt-image-2.6-sunburst-2k",
+      "gpt-image-2.6-sunburst-4k",
+      "gpt-image-2.6-x"
+    ],
+    "tiers": {
+      "standard": {
+        "values": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "same_price": true,
+        "billing_multiplier": "1x"
+      },
+      "ultra": {
+        "values": [
+          "xhigh",
+          "max"
+        ],
+        "billing_multiplier": "2x",
+        "max_effective_quality": "xhigh",
+        "max_note": "quality=max 当前按 xhigh 出图，价格不变"
+      }
+    },
+    "pricing_page": "https://console.yuqitoken.cn/pricing"
+  },
+  "gpt_image_official_o_routing": {
+    "models": [
+      "gpt-image-2-o",
+      "gpt-image-2.5-flare-o",
+      "gpt-image-2.5-sunburst-o",
+      "gpt-image-2.6-flare-o",
+      "gpt-image-2.6-sunburst-o"
+    ],
+    "summary": "官方直连·画质优先，最大约 1536 像素，按实际用量计费",
+    "billing_mode": "usage_tokens",
+    "pricing_page": "https://console.yuqitoken.cn/pricing",
+    "quality_by_model": {
+      "gpt-image-2-o": [
+        "auto",
+        "low",
+        "medium",
+        "high"
+      ],
+      "gpt-image-2.5-flare-o": [
+        "auto",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "gpt-image-2.5-sunburst-o": [
+        "auto",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "gpt-image-2.6-flare-o": [
+        "auto",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "gpt-image-2.6-sunburst-o": [
+        "auto",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ]
+    },
+    "endpoints": [
+      {
+        "method": "POST",
+        "path": "/v1/images/generations",
+        "content_type": "application/json"
+      },
+      {
+        "method": "POST",
+        "path": "/v1/images/edits",
+        "content_type": "multipart/form-data"
+      }
+    ],
+    "examples": {
+      "text_to_image": {
+        "method": "POST",
+        "url": "https://api.yuqitoken.cn/v1/images/generations",
+        "body": {
+          "model": "gpt-image-2.5-sunburst-o",
+          "prompt": "竖版黑金高端发布会邀请函海报，主标题清晰锐利，两侧细腻水墨烟雾",
+          "size": "1024x1536",
+          "quality": "high",
+          "n": 1
+        }
+      },
+      "image_to_image": {
+        "method": "POST",
+        "url": "https://direct-api.yuqitoken.cn/v1/images/edits",
+        "content_type": "multipart/form-data",
+        "fields": {
+          "model": "gpt-image-2.5-sunburst-o",
+          "prompt": "保留品牌主视觉，生成高清竖版活动邀请函海报，中文文字清晰无错字",
+          "size": "1024x1536",
+          "quality": "high",
+          "image": "@./reference.png"
+        }
+      }
+    },
+    "selection_guide": {
+      "official_direct_o": "要字准、画面干净（海报中文小字、细腻细节）选官方直连（-o 型号），最大约 1536 像素、按实际用量计费",
+      "k_tier": "要 4K 大图（如 2880x2880、2160x3840）选 K 档（1k/2k/4k）"
+    }
   }
 }
