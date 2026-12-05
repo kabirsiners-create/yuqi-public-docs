@@ -211,9 +211,29 @@ content-type: application/json
       
 
 <!-- gpt-image-2.5:section:start -->
-      <h2 id="gpt-image-2-5">GPT Image 2.5：七个精确型号与三种固定接法</h2>
+      <h2 id="gpt-image-2-5">GPT Image 2.5：七个精确型号、质量分档与三种固定接法</h2>
       <div class="callout"><b>只使用精确型号</b><code>gpt-image-2.5</code>、<code>gpt-image-2.5-flare-1k</code>、<code>gpt-image-2.5-flare-2k</code>、<code>gpt-image-2.5-flare-4k</code>、<code>gpt-image-2.5-sunburst-1k</code>、<code>gpt-image-2.5-sunburst-2k</code>、<code>gpt-image-2.5-sunburst-4k</code>。不存在公开泛型号 <code>gpt-image-2.5-flare</code> 或 <code>gpt-image-2.5-sunburst</code>，不得删掉分辨率后缀。</div>
-      <p>两站使用同一套客户合同，只替换当前站点的 API Base URL。所有请求都使用 <code>Authorization: Bearer YOUR_API_KEY</code>；一次业务请求只允许一次生成 POST，超时、连接中断或结果未知时不得自动重复提交。</p>
+      <p>所有请求均使用当前站点 API Base URL 与 <code>Authorization: Bearer YOUR_API_KEY</code>；一次业务请求只允许一次生成 POST，超时、连接中断或结果未知时不得自动重复提交。</p>
+
+      <h3>六个 K 档质量分档（<code>quality</code>）</h3>
+      <p>适用于六个 K 档型号（<code>gpt-image-2.5-flare-1k/2k/4k</code>、<code>gpt-image-2.5-sunburst-1k/2k/4k</code>）；基础款 <code>gpt-image-2.5</code> 不支持 <code>quality</code> 参数。</p>
+      <table><thead><tr><th>计费档</th><th><code>quality</code> 取值</th><th>默认与计费规则</th></tr></thead><tbody>
+        <tr><td>标准档</td><td><code>low</code>、<code>medium</code>、<code>high</code>，或不传</td><td>不传默认 <code>high</code>；三档同价（标准价）</td></tr>
+        <tr><td>超高档</td><td><code>xhigh</code>、<code>max</code></td><td>按标准档 2 倍计费</td></tr>
+        <tr><td>非法值与其他型号</td><td>上述五档以外的任意值</td><td>返回 HTTP <code>400</code>、不扣费；基础款 <code>gpt-image-2.5</code> 不支持 <code>quality</code></td></tr>
+      </tbody></table>
+
+      <h3>六个 K 档两档参考价（默认组）</h3>
+      <p>以下两档参考价按本站实时价格目录读回，最终结算与分组倍率请以<a href="https://console.yuqitoken.cn/pricing">本站价格页</a>为准。</p>
+      <table><thead><tr><th>型号</th><th>标准档（不传默认 <code>high</code>，含 <code>low</code> / <code>medium</code> / <code>high</code>）</th><th>超高档（<code>xhigh</code> / <code>max</code>，2 倍价）</th></tr></thead><tbody>
+        <tr><td><code>gpt-image-2.5-flare-1k</code></td><td><code>1.30</code> 额度/张（约 0.59 元/张）</td><td><code>2.60</code> 额度/张（约 1.17 元/张）</td></tr>
+        <tr><td><code>gpt-image-2.5-flare-2k</code></td><td><code>1.36</code> 额度/张（约 0.61 元/张）</td><td><code>2.72</code> 额度/张（约 1.22 元/张）</td></tr>
+        <tr><td><code>gpt-image-2.5-flare-4k</code></td><td><code>1.4625</code> 额度/张（约 0.66 元/张）</td><td><code>2.925</code> 额度/张（约 1.32 元/张）</td></tr>
+        <tr><td><code>gpt-image-2.5-sunburst-1k</code></td><td><code>1.30</code> 额度/张（约 0.59 元/张）</td><td><code>2.60</code> 额度/张（约 1.17 元/张）</td></tr>
+        <tr><td><code>gpt-image-2.5-sunburst-2k</code></td><td><code>1.36</code> 额度/张（约 0.61 元/张）</td><td><code>2.72</code> 额度/张（约 1.22 元/张）</td></tr>
+        <tr><td><code>gpt-image-2.5-sunburst-4k</code></td><td><code>1.4625</code> 额度/张（约 0.66 元/张）</td><td><code>2.925</code> 额度/张（约 1.32 元/张）</td></tr>
+      </tbody></table>
+
       <h3>接法 A：异步文生图</h3>
       <pre><button class="copy">复制</button><code>curl -X POST "https://api.yuqitoken.cn/v1/videos" \
   -H "Authorization: Bearer $API_KEY" \
@@ -225,40 +245,46 @@ content-type: application/json
     "n": 1
   }'</code></pre>
       <p>保存响应中的 <code>id</code> ，然后只查询原任务：<code>GET https://api.yuqitoken.cn/v1/videos/{task_id}</code>。只有最终状态为 <code>completed</code> 或等价成功状态，并且存在 <code>data[].url</code>，才算成功；排队、运行中、提交成功或进度数值都不代表已出图。</p>
-      <h3>接法 B：同步文生图</h3>
+
+      <h3>接法 B：同步文生图（含 <code>quality: &quot;xhigh&quot;</code> 示例）</h3>
       <pre><button class="copy">复制</button><code>curl -X POST "https://api.yuqitoken.cn/v1/images/generations" \
   -H "Authorization: Bearer $API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "gpt-image-2.5-sunburst-2k",
-    "prompt": "月光下的湖面，真实摄影风格",
-    "size": "2048x2048",
+    "model": "gpt-image-2.5-sunburst-4k",
+    "prompt": "竖版科技感新品发布会海报，标题清晰，构图简洁高级",
+    "aspect_ratio": "9:16",
+    "quality": "xhigh",
     "n": 1
   }'</code></pre>
-      <p>保持 HTTP 连接并直接等待 <code>data[].url</code>；这条接法不需要客户轮询。</p>
-      <h3>接法 C：同步图生图</h3>
+      <p>保持 HTTP 连接并直接等待 <code>data[].url</code>；这条接法不需要客户轮询。不传 <code>quality</code> 时默认走标准档 <code>high</code>；传 <code>"quality": "xhigh"</code> 或 <code>"max"</code> 走超高档（2 倍价）。</p>
+
+      <h3>接法 C：同步图生图（multipart 带 <code>quality=high</code> 与 <code>aspect_ratio=9:16</code> 示例）</h3>
       <pre><button class="copy">复制</button><code>curl -X POST "https://direct-api.yuqitoken.cn/v1/images/edits" \
   -H "Authorization: Bearer $API_KEY" \
-  -F "model=gpt-image-2.5-flare-2k" \
-  -F "prompt=保留人物和构图，改成水彩插画" \
-  -F "image[]=@./reference-1.png;type=image/png" \
-  -F "image[]=@./reference-2.png;type=image/png" \
+  -F "model=gpt-image-2.5-sunburst-4k" \
+  -F "prompt=参考品牌配色与构图，生成竖版活动邀请函海报" \
+  -F "aspect_ratio=9:16" \
+  -F "quality=high" \
+  -F "image[]=@./reference.png;type=image/png" \
   -F "response_format=url"</code></pre>
       <p>最多上传 9 张参考图，每张都必须重复使用 multipart 文件字段 <code>image[]</code>。直接等待同步响应中的 <code>data[].url</code>；不要调用 <code>/v1/videos</code>，也不要轮询。</p>
+
       <table><thead><tr><th>规则</th><th>GPT Image 2.5 固定合同</th></tr></thead><tbody>
         <tr><td>输出数量</td><td><code>n=1</code>；不得传 <code>n=4</code></td></tr>
         <tr><td>尺寸与比例</td><td><code>size</code> 与 <code>aspect_ratio</code> 最多传一个，不得同时发送；文生图可两者都省略</td></tr>
         <tr><td>比例格式</td><td><code>aspect_ratio</code> 必须是精确的 ASCII <code>宽:高</code> 字符串，并且命中对应型号白名单；不得传小数、空格、中文冒号、别名或未公开比例，也不得依赖服务自动归一化</td></tr>
-        <tr><td>比例白名单</td><td>基础型号支持 <code>1:1</code>、<code>5:4</code>、<code>9:16</code>、<code>21:9</code>、<code>16:9</code>、<code>3:2</code>、<code>4:3</code>、<code>4:5</code>、<code>3:4</code>、<code>2:3</code>；六个 K 档型号额外支持 <code>7:6</code></td></tr>
+        <tr><td>支持的比例</td><td>常用比例 <code>1:1</code>、<code>9:16</code>、<code>16:9</code>、<code>3:4</code>、<code>4:3</code>、<code>2:3</code>、<code>3:2</code> 等（完整白名单另含 <code>5:4</code>、<code>4:5</code>、<code>21:9</code>；六个 K 档额外支持 <code>7:6</code>）</td></tr>
         <tr><td>基础型号尺寸</td><td><code>1024x1024</code>、<code>1536x1024</code>、<code>1536x864</code>、<code>1536x1152</code>、<code>1152x1536</code>、<code>1280x1024</code>、<code>1024x1280</code>、<code>1536x656</code>、<code>1024x1536</code>、<code>auto</code></td></tr>
-        <tr><td>K 档尺寸格式</td><td><code>宽x高</code>，宽高必须是正整数且均为 16 的倍数；最长边不超过 3840，长短边比例不超过 3:1；总像素范围：1K 为 655,360–1,048,576，2K 为 655,360–4,194,304，4K 为 655,360–8,294,400</td></tr>
+        <tr><td>K 档自定义尺寸</td><td><code>16px</code> 对齐的精确尺寸（<code>宽x高</code>，宽高均为正整数且为 16 的倍数），最长边不超过 <code>3840</code>、长短边比例不超过 <code>3:1</code>；总像素范围：1K 为 655,360–1,048,576，2K 为 655,360–4,194,304，4K 为 655,360–8,294,400</td></tr>
         <tr><td>默认正方形档位</td><td>1K：<code>1024x1024</code>；2K：<code>2048x2048</code>；4K：<code>2880x2880</code></td></tr>
-        <tr><td>K 档质量参数（<code>quality</code>）</td><td>六个 K 档型号（<code>flare/sunburst</code> 的 <code>1k/2k/4k</code>）默认 <code>high</code>，可选 <code>low</code>、<code>medium</code>、<code>high</code>、<code>xhigh</code>、<code>max</code>；<code>xhigh</code> 与 <code>max</code> 按 2 倍计费，其他值返回 HTTP 400（基础型号 <code>gpt-image-2.5</code> 不支持 <code>quality</code>）</td></tr>
+        <tr><td>K 档质量参数（<code>quality</code>）</td><td>六个 K 档标准档支持 <code>low</code>、<code>medium</code>、<code>high</code> 及不传（默认 <code>high</code>，三档同价）；超高档支持 <code>xhigh</code>、<code>max</code>（标准档 2 倍价）；其他值返回 HTTP <code>400</code>、不扣费；基础款 <code>gpt-image-2.5</code> 不支持 <code>quality</code></td></tr>
         <tr><td>图生图输入</td><td>1–9 个真实上传文件；不接受 JSON 图片数组、Base64、图片 URL 或本地路径字符串</td></tr>
         <tr><td>图生图结果格式</td><td><code>response_format</code> 可省略；如发送，只允许 <code>url</code></td></tr>
         <tr><td>结果未知</td><td>保存请求时间、请求标识和已返回的任务标识；异步只查原任务，同步不得重新 POST</td></tr>
       </tbody></table>
       <p class="muted">图生图也允许同时省略 <code>size</code> 与 <code>aspect_ratio</code>，但只有全部参考图比例一致且服务能够识别时才会自动推断；比例不一致或无法识别时返回 HTTP 400 <code>size_required</code>，此时应修正原请求，不得自动重复提交。</p>
+      <p class="muted"><strong>常见问题（中文小字）：</strong>海报里中文小字多、出现错字怎么办？先用默认 <code>high</code>（标准档同价），还不够清晰就传 <code>quality=xhigh</code>（超高档，2 倍价）；字特别多、字号特别小的，建议出底图后后期叠字。</p>
       <p class="muted"><strong>与 <code>image2</code> 隔离：</strong><code>image2</code> 继续使用单数文件字段 <code>image</code>；GPT Image 2.5 只接受重复字段 <code>image[]</code>。两份合同不得互相套用。</p>
       <!-- gpt-image-2.5:section:end -->
 
@@ -2671,6 +2697,7 @@ print(completion.choices[0].message.content)</code></pre>
         <tr><td>Nano 请求立即报错或路径错误</td><td>确认提交地址是 <code>POST /v1/videos</code>，查询地址是 <code>GET /v1/videos/{task_id}</code>。</td></tr>
         <tr><td>图片或视频结果无法显示</td><td>先保存响应中的结果数据或 URL；确认客户端没有拦截大响应体，并保存响应头或 JSON 中的 Request ID。结果 URL 可能是临时地址，应立即下载。</td></tr>
         
+        <tr><td>GPT Image 2.5 海报里中文小字多、出现错字怎么办</td><td>六个 K 档默认就是 <code>high</code>（标准档，与 <code>low</code>/<code>medium</code> 同价）；如细节仍不够清晰，请改传 <code>quality=xhigh</code>（超高档，2 倍价）；字特别多、字号特别小的场景，建议生成底图后后期叠字。</td></tr>
         <tr><td>额度消耗异常</td><td>核对模型、分辨率、质量、并发和重试策略。图片/视频失败重试前应先确认是否已创建任务。</td></tr>
       </tbody></table>
       <ul><li>每个应用或环境使用独立 Key，便于随时单独停用。</li><li>禁止把 Key 放在浏览器前端、移动端安装包、公开仓库和截图中。</li><li>服务端记录接口返回的请求 ID，提交工单时提供请求时间、模型名、接口和请求 ID，不要发送完整 Key。</li><li>模型广场用于确认型号与客户价格；生产可用性还必须结合鉴权、服务状态和真实请求的 Request ID 判断，不能只看“已上架”。</li></ul>
@@ -2943,6 +2970,25 @@ print(completion.choices[0].message.content)</code></pre>
         "xhigh",
         "max"
       ],
+      "tiers": {
+        "standard": {
+          "values": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "omitted_default": "high",
+          "same_price": true,
+          "billing_multiplier": "1x"
+        },
+        "ultra": {
+          "values": [
+            "xhigh",
+            "max"
+          ],
+          "billing_multiplier": "2x"
+        }
+      },
       "billing_multiplier": {
         "low": "1x",
         "medium": "1x",
@@ -2950,7 +2996,77 @@ print(completion.choices[0].message.content)</code></pre>
         "xhigh": "2x",
         "max": "2x"
       },
-      "note": "Default is high when omitted; xhigh and max are billed at 2x standard rate; other values return HTTP 400. Base gpt-image-2.5 does not accept quality."
+      "invalid_value_behavior": "HTTP 400, no charge",
+      "base_model_supported": false,
+      "examples": {
+        "text_to_image_xhigh": {
+          "method": "POST",
+          "url": "https://api.yuqitoken.cn/v1/images/generations",
+          "body": {
+            "model": "gpt-image-2.5-sunburst-4k",
+            "prompt": "竖版科技感新品发布会海报，标题清晰，构图简洁高级",
+            "aspect_ratio": "9:16",
+            "quality": "xhigh",
+            "n": 1
+          }
+        },
+        "image_to_image_high_9_16": {
+          "method": "POST",
+          "url": "https://direct-api.yuqitoken.cn/v1/images/edits",
+          "content_type": "multipart/form-data",
+          "fields": {
+            "model": "gpt-image-2.5-sunburst-4k",
+            "prompt": "参考品牌配色与构图，生成竖版活动邀请函海报",
+            "aspect_ratio": "9:16",
+            "quality": "high",
+            "image[]": "@./reference.png",
+            "response_format": "url"
+          }
+        }
+      },
+      "faq_small_chinese_text": "海报里中文小字多、出现错字怎么办：先用默认 high（标准档同价），还不够就传 quality=xhigh（超高档 2 倍价）；字特别多、字号特别小的，建议后期叠字。",
+      "two_tier_pricing_reference": {
+        "pricing_page": "https://console.yuqitoken.cn/pricing",
+        "default_group_models": {
+          "gpt-image-2.5-flare-1k": {
+            "standard_quota_units": "1.30",
+            "standard_rmb_approx": "0.59",
+            "ultra_quota_units": "2.60",
+            "ultra_rmb_approx": "1.17"
+          },
+          "gpt-image-2.5-flare-2k": {
+            "standard_quota_units": "1.36",
+            "standard_rmb_approx": "0.61",
+            "ultra_quota_units": "2.72",
+            "ultra_rmb_approx": "1.22"
+          },
+          "gpt-image-2.5-flare-4k": {
+            "standard_quota_units": "1.4625",
+            "standard_rmb_approx": "0.66",
+            "ultra_quota_units": "2.925",
+            "ultra_rmb_approx": "1.32"
+          },
+          "gpt-image-2.5-sunburst-1k": {
+            "standard_quota_units": "1.30",
+            "standard_rmb_approx": "0.59",
+            "ultra_quota_units": "2.60",
+            "ultra_rmb_approx": "1.17"
+          },
+          "gpt-image-2.5-sunburst-2k": {
+            "standard_quota_units": "1.36",
+            "standard_rmb_approx": "0.61",
+            "ultra_quota_units": "2.72",
+            "ultra_rmb_approx": "1.22"
+          },
+          "gpt-image-2.5-sunburst-4k": {
+            "standard_quota_units": "1.4625",
+            "standard_rmb_approx": "0.66",
+            "ultra_quota_units": "2.925",
+            "ultra_rmb_approx": "1.32"
+          }
+        }
+      },
+      "note": "Standard tier: low/medium/high or omitted (defaults to high, same price). Ultra tier: xhigh/max (2x standard price). Other values return HTTP 400 with no charge. Base gpt-image-2.5 does not support quality."
     }
   },
   "async_polling": {
@@ -10541,7 +10657,7 @@ print(completion.choices[0].message.content)</code></pre>
     ]
   }
 }
-    </script>
+</script>
       <p class="footer">中转服务开发者文档。API 地址以本页列出的域名为准。</p>
     </main>
   </div>

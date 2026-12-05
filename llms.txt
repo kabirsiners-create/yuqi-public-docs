@@ -152,7 +152,21 @@ Fixed parameter rules:
 - The six K-tier models support the same aspect_ratio values plus 7:6. Their size must be WIDTHxHEIGHT with positive dimensions divisible by 16, longest edge at most 3840, long-to-short ratio at most 3:1, and total pixels within 655360-1048576 for 1K, 655360-4194304 for 2K, or 655360-8294400 for 4K.
 - Image-to-image may omit both size and aspect_ratio only when all reference images have the same inspectable ratio. Otherwise the service returns HTTP 400 size_required; fix the original request and do not auto-resubmit it.
 - Square tier sizes are 1K=1024x1024, 2K=2048x2048, and 4K=2880x2880.
-- Quality for the six K-tier models (gpt-image-2.5-flare/sunburst 1k/2k/4k): optional quality defaults to high when omitted; allowed values are low, medium, high, xhigh, and max; xhigh and max are billed at 2x standard rate; other values return HTTP 400. Base gpt-image-2.5 does not accept quality.
+- Quality for the six K-tier models (gpt-image-2.5-flare-1k/2k/4k, gpt-image-2.5-sunburst-1k/2k/4k):
+  - Standard tier (1x): quality=low, medium, high, or omitted (defaults to high); all three share the same standard price.
+  - Ultra tier (2x): quality=xhigh or max (billed at 2x standard price).
+  - Any other value returns HTTP 400 with no charge. Base gpt-image-2.5 does not support quality.
+- Supported ratios and custom sizes (six K-tier models): aspect_ratio supports 1:1, 9:16, 16:9, 3:4, 4:3, 2:3, 3:2 (plus 5:4, 4:5, 21:9, 7:6), or 16px-aligned WIDTHxHEIGHT with longest edge <= 3840 and aspect ratio <= 3:1.
+- Example (text-to-image JSON with xhigh): POST https://api.yuqitoken.cn/v1/images/generations {"model":"gpt-image-2.5-sunburst-4k","prompt":"...","aspect_ratio":"9:16","quality":"xhigh","n":1}
+- Example (image-to-image multipart with high and 9:16): POST https://direct-api.yuqitoken.cn/v1/images/edits -F model=gpt-image-2.5-sunburst-4k -F aspect_ratio=9:16 -F quality=high -F image[]=@./reference.png -F response_format=url
+- FAQ (small Chinese text on posters): If small Chinese text has typos, start with default high (standard tier); if still insufficient, pass quality=xhigh (2x); for very dense or tiny text, generate a clean base image and overlay typography in post-production.
+- Two-tier reference pricing (default group; live pricing page: https://console.yuqitoken.cn/pricing):
+  - gpt-image-2.5-flare-1k: standard=1.30 quota units (~0.59 RMB/img), ultra(xhigh/max)=2.60 quota units (~1.17 RMB/img)
+  - gpt-image-2.5-flare-2k: standard=1.36 quota units (~0.61 RMB/img), ultra(xhigh/max)=2.72 quota units (~1.22 RMB/img)
+  - gpt-image-2.5-flare-4k: standard=1.4625 quota units (~0.66 RMB/img), ultra(xhigh/max)=2.925 quota units (~1.32 RMB/img)
+  - gpt-image-2.5-sunburst-1k: standard=1.30 quota units (~0.59 RMB/img), ultra(xhigh/max)=2.60 quota units (~1.17 RMB/img)
+  - gpt-image-2.5-sunburst-2k: standard=1.36 quota units (~0.61 RMB/img), ultra(xhigh/max)=2.72 quota units (~1.22 RMB/img)
+  - gpt-image-2.5-sunburst-4k: standard=1.4625 quota units (~0.66 RMB/img), ultra(xhigh/max)=2.925 quota units (~1.32 RMB/img)
 - Image-to-image accepts actual multipart file uploads only. Do not send a JSON image array, Base64, image URL, or local path string.
 - Image-to-image response_format may be omitted; if present, it must equal url.
 - The separate synchronous model image2 keeps its single file field image. Never apply image[] to image2, and never apply image to GPT Image 2.5.

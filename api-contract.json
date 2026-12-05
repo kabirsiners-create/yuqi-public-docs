@@ -266,6 +266,25 @@
         "xhigh",
         "max"
       ],
+      "tiers": {
+        "standard": {
+          "values": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "omitted_default": "high",
+          "same_price": true,
+          "billing_multiplier": "1x"
+        },
+        "ultra": {
+          "values": [
+            "xhigh",
+            "max"
+          ],
+          "billing_multiplier": "2x"
+        }
+      },
       "billing_multiplier": {
         "low": "1x",
         "medium": "1x",
@@ -273,7 +292,77 @@
         "xhigh": "2x",
         "max": "2x"
       },
-      "note": "Default is high when omitted; xhigh and max are billed at 2x standard rate; other values return HTTP 400. Base gpt-image-2.5 does not accept quality."
+      "invalid_value_behavior": "HTTP 400, no charge",
+      "base_model_supported": false,
+      "examples": {
+        "text_to_image_xhigh": {
+          "method": "POST",
+          "url": "https://api.yuqitoken.cn/v1/images/generations",
+          "body": {
+            "model": "gpt-image-2.5-sunburst-4k",
+            "prompt": "竖版科技感新品发布会海报，标题清晰，构图简洁高级",
+            "aspect_ratio": "9:16",
+            "quality": "xhigh",
+            "n": 1
+          }
+        },
+        "image_to_image_high_9_16": {
+          "method": "POST",
+          "url": "https://direct-api.yuqitoken.cn/v1/images/edits",
+          "content_type": "multipart/form-data",
+          "fields": {
+            "model": "gpt-image-2.5-sunburst-4k",
+            "prompt": "参考品牌配色与构图，生成竖版活动邀请函海报",
+            "aspect_ratio": "9:16",
+            "quality": "high",
+            "image[]": "@./reference.png",
+            "response_format": "url"
+          }
+        }
+      },
+      "faq_small_chinese_text": "海报里中文小字多、出现错字怎么办：先用默认 high（标准档同价），还不够就传 quality=xhigh（超高档 2 倍价）；字特别多、字号特别小的，建议后期叠字。",
+      "two_tier_pricing_reference": {
+        "pricing_page": "https://console.yuqitoken.cn/pricing",
+        "default_group_models": {
+          "gpt-image-2.5-flare-1k": {
+            "standard_quota_units": "1.30",
+            "standard_rmb_approx": "0.59",
+            "ultra_quota_units": "2.60",
+            "ultra_rmb_approx": "1.17"
+          },
+          "gpt-image-2.5-flare-2k": {
+            "standard_quota_units": "1.36",
+            "standard_rmb_approx": "0.61",
+            "ultra_quota_units": "2.72",
+            "ultra_rmb_approx": "1.22"
+          },
+          "gpt-image-2.5-flare-4k": {
+            "standard_quota_units": "1.4625",
+            "standard_rmb_approx": "0.66",
+            "ultra_quota_units": "2.925",
+            "ultra_rmb_approx": "1.32"
+          },
+          "gpt-image-2.5-sunburst-1k": {
+            "standard_quota_units": "1.30",
+            "standard_rmb_approx": "0.59",
+            "ultra_quota_units": "2.60",
+            "ultra_rmb_approx": "1.17"
+          },
+          "gpt-image-2.5-sunburst-2k": {
+            "standard_quota_units": "1.36",
+            "standard_rmb_approx": "0.61",
+            "ultra_quota_units": "2.72",
+            "ultra_rmb_approx": "1.22"
+          },
+          "gpt-image-2.5-sunburst-4k": {
+            "standard_quota_units": "1.4625",
+            "standard_rmb_approx": "0.66",
+            "ultra_quota_units": "2.925",
+            "ultra_rmb_approx": "1.32"
+          }
+        }
+      },
+      "note": "Standard tier: low/medium/high or omitted (defaults to high, same price). Ultra tier: xhigh/max (2x standard price). Other values return HTTP 400 with no charge. Base gpt-image-2.5 does not support quality."
     }
   },
   "async_polling": {
