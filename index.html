@@ -253,6 +253,7 @@ content-type: application/json
         <tr><td>基础型号尺寸</td><td><code>1024x1024</code>、<code>1536x1024</code>、<code>1536x864</code>、<code>1536x1152</code>、<code>1152x1536</code>、<code>1280x1024</code>、<code>1024x1280</code>、<code>1536x656</code>、<code>1024x1536</code>、<code>auto</code></td></tr>
         <tr><td>K 档尺寸格式</td><td><code>宽x高</code>，宽高必须是正整数且均为 16 的倍数；最长边不超过 3840，长短边比例不超过 3:1；总像素范围：1K 为 655,360–1,048,576，2K 为 655,360–4,194,304，4K 为 655,360–8,294,400</td></tr>
         <tr><td>默认正方形档位</td><td>1K：<code>1024x1024</code>；2K：<code>2048x2048</code>；4K：<code>2880x2880</code></td></tr>
+        <tr><td>K 档质量参数（<code>quality</code>）</td><td>六个 K 档型号（<code>flare/sunburst</code> 的 <code>1k/2k/4k</code>）默认 <code>high</code>，可选 <code>low</code>、<code>medium</code>、<code>high</code>、<code>xhigh</code>、<code>max</code>；<code>xhigh</code> 与 <code>max</code> 按 2 倍计费，其他值返回 HTTP 400（基础型号 <code>gpt-image-2.5</code> 不支持 <code>quality</code>）</td></tr>
         <tr><td>图生图输入</td><td>1–9 个真实上传文件；不接受 JSON 图片数组、Base64、图片 URL 或本地路径字符串</td></tr>
         <tr><td>图生图结果格式</td><td><code>response_format</code> 可省略；如发送，只允许 <code>url</code></td></tr>
         <tr><td>结果未知</td><td>保存请求时间、请求标识和已返回的任务标识；异步只查原任务，同步不得重新 POST</td></tr>
@@ -2923,6 +2924,33 @@ print(completion.choices[0].message.content)</code></pre>
       "async_text_to_image": "$.routes.gpt_image_2_5_async_generation",
       "sync_text_to_image": "$.routes.gpt_image_2_5_sync_generation",
       "sync_image_to_image": "$.routes.gpt_image_2_5_sync_edits"
+    },
+    "k_tier_quality": {
+      "applies_to": [
+        "gpt-image-2.5-flare-1k",
+        "gpt-image-2.5-flare-2k",
+        "gpt-image-2.5-flare-4k",
+        "gpt-image-2.5-sunburst-1k",
+        "gpt-image-2.5-sunburst-2k",
+        "gpt-image-2.5-sunburst-4k"
+      ],
+      "optional": true,
+      "omitted_default": "high",
+      "allowed_values": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "billing_multiplier": {
+        "low": "1x",
+        "medium": "1x",
+        "high": "1x",
+        "xhigh": "2x",
+        "max": "2x"
+      },
+      "note": "Default is high when omitted; xhigh and max are billed at 2x standard rate; other values return HTTP 400. Base gpt-image-2.5 does not accept quality."
     }
   },
   "async_polling": {
@@ -3595,7 +3623,8 @@ print(completion.choices[0].message.content)</code></pre>
         "prompt",
         "n",
         "size",
-        "aspect_ratio"
+        "aspect_ratio",
+        "quality"
       ],
       "additional_fields_allowed": false,
       "n": {
@@ -3663,7 +3692,8 @@ print(completion.choices[0].message.content)</code></pre>
         "gpt-image-2.5-sunburst-1k",
         "gpt-image-2.5-sunburst-2k",
         "gpt-image-2.5-sunburst-4k"
-      ]
+      ],
+      "k_tier_quality_ref": "$.gpt_image_2_5_routing.k_tier_quality"
     },
     "gpt_image_2_5_sync_generation": {
       "purpose": "synchronous_text_to_image",
@@ -3680,7 +3710,8 @@ print(completion.choices[0].message.content)</code></pre>
         "prompt",
         "n",
         "size",
-        "aspect_ratio"
+        "aspect_ratio",
+        "quality"
       ],
       "additional_fields_allowed": false,
       "n": {
@@ -3723,7 +3754,8 @@ print(completion.choices[0].message.content)</code></pre>
         "gpt-image-2.5-sunburst-1k",
         "gpt-image-2.5-sunburst-2k",
         "gpt-image-2.5-sunburst-4k"
-      ]
+      ],
+      "k_tier_quality_ref": "$.gpt_image_2_5_routing.k_tier_quality"
     },
     "gpt_image_2_5_sync_edits": {
       "purpose": "synchronous_image_to_image_with_one_to_nine_local_reference_images",
@@ -3743,7 +3775,8 @@ print(completion.choices[0].message.content)</code></pre>
         "n",
         "size",
         "aspect_ratio",
-        "response_format"
+        "response_format",
+        "quality"
       ],
       "additional_fields_allowed": false,
       "n": {
@@ -3808,7 +3841,8 @@ print(completion.choices[0].message.content)</code></pre>
         "gpt-image-2.5-sunburst-1k",
         "gpt-image-2.5-sunburst-2k",
         "gpt-image-2.5-sunburst-4k"
-      ]
+      ],
+      "k_tier_quality_ref": "$.gpt_image_2_5_routing.k_tier_quality"
     },
     "nano_async_image": {
       "availability": "available",
@@ -10507,7 +10541,7 @@ print(completion.choices[0].message.content)</code></pre>
     ]
   }
 }
-</script>
+    </script>
       <p class="footer">中转服务开发者文档。API 地址以本页列出的域名为准。</p>
     </main>
   </div>

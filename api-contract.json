@@ -247,6 +247,33 @@
       "async_text_to_image": "$.routes.gpt_image_2_5_async_generation",
       "sync_text_to_image": "$.routes.gpt_image_2_5_sync_generation",
       "sync_image_to_image": "$.routes.gpt_image_2_5_sync_edits"
+    },
+    "k_tier_quality": {
+      "applies_to": [
+        "gpt-image-2.5-flare-1k",
+        "gpt-image-2.5-flare-2k",
+        "gpt-image-2.5-flare-4k",
+        "gpt-image-2.5-sunburst-1k",
+        "gpt-image-2.5-sunburst-2k",
+        "gpt-image-2.5-sunburst-4k"
+      ],
+      "optional": true,
+      "omitted_default": "high",
+      "allowed_values": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "billing_multiplier": {
+        "low": "1x",
+        "medium": "1x",
+        "high": "1x",
+        "xhigh": "2x",
+        "max": "2x"
+      },
+      "note": "Default is high when omitted; xhigh and max are billed at 2x standard rate; other values return HTTP 400. Base gpt-image-2.5 does not accept quality."
     }
   },
   "async_polling": {
@@ -919,7 +946,8 @@
         "prompt",
         "n",
         "size",
-        "aspect_ratio"
+        "aspect_ratio",
+        "quality"
       ],
       "additional_fields_allowed": false,
       "n": {
@@ -987,7 +1015,8 @@
         "gpt-image-2.5-sunburst-1k",
         "gpt-image-2.5-sunburst-2k",
         "gpt-image-2.5-sunburst-4k"
-      ]
+      ],
+      "k_tier_quality_ref": "$.gpt_image_2_5_routing.k_tier_quality"
     },
     "gpt_image_2_5_sync_generation": {
       "purpose": "synchronous_text_to_image",
@@ -1004,7 +1033,8 @@
         "prompt",
         "n",
         "size",
-        "aspect_ratio"
+        "aspect_ratio",
+        "quality"
       ],
       "additional_fields_allowed": false,
       "n": {
@@ -1047,7 +1077,8 @@
         "gpt-image-2.5-sunburst-1k",
         "gpt-image-2.5-sunburst-2k",
         "gpt-image-2.5-sunburst-4k"
-      ]
+      ],
+      "k_tier_quality_ref": "$.gpt_image_2_5_routing.k_tier_quality"
     },
     "gpt_image_2_5_sync_edits": {
       "purpose": "synchronous_image_to_image_with_one_to_nine_local_reference_images",
@@ -1067,7 +1098,8 @@
         "n",
         "size",
         "aspect_ratio",
-        "response_format"
+        "response_format",
+        "quality"
       ],
       "additional_fields_allowed": false,
       "n": {
@@ -1132,7 +1164,8 @@
         "gpt-image-2.5-sunburst-1k",
         "gpt-image-2.5-sunburst-2k",
         "gpt-image-2.5-sunburst-4k"
-      ]
+      ],
+      "k_tier_quality_ref": "$.gpt_image_2_5_routing.k_tier_quality"
     },
     "nano_async_image": {
       "availability": "available",

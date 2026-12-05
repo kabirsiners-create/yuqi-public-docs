@@ -152,6 +152,7 @@ Fixed parameter rules:
 - The six K-tier models support the same aspect_ratio values plus 7:6. Their size must be WIDTHxHEIGHT with positive dimensions divisible by 16, longest edge at most 3840, long-to-short ratio at most 3:1, and total pixels within 655360-1048576 for 1K, 655360-4194304 for 2K, or 655360-8294400 for 4K.
 - Image-to-image may omit both size and aspect_ratio only when all reference images have the same inspectable ratio. Otherwise the service returns HTTP 400 size_required; fix the original request and do not auto-resubmit it.
 - Square tier sizes are 1K=1024x1024, 2K=2048x2048, and 4K=2880x2880.
+- Quality for the six K-tier models (gpt-image-2.5-flare/sunburst 1k/2k/4k): optional quality defaults to high when omitted; allowed values are low, medium, high, xhigh, and max; xhigh and max are billed at 2x standard rate; other values return HTTP 400. Base gpt-image-2.5 does not accept quality.
 - Image-to-image accepts actual multipart file uploads only. Do not send a JSON image array, Base64, image URL, or local path string.
 - Image-to-image response_format may be omitted; if present, it must equal url.
 - The separate synchronous model image2 keeps its single file field image. Never apply image[] to image2, and never apply image to GPT Image 2.5.
