@@ -161,7 +161,7 @@ Fixed parameter rules:
 - Example (image-to-image multipart with high and 9:16): POST https://direct-api.yuqitoken.cn/v1/images/edits -F model=gpt-image-2.5-sunburst-4k -F aspect_ratio=9:16 -F quality=high -F image[]=@./reference.png -F response_format=url
 - FAQ (small Chinese text on posters): If small Chinese text has typos, start with default high (standard tier); if still insufficient, pass quality=xhigh (2x); for very dense or tiny text, generate a clean base image and overlay typography in post-production.
 - Two-tier reference pricing (default group; live pricing page: https://console.yuqitoken.cn/pricing):
-  - gpt-image-2.5-flare-1k: standard=1.30 quota units (~0.59 RMB/img), ultra(xhigh/max)=2.60 quota units (~1.17 RMB/img)
+  - gpt-image-2.5-flare-1k: standard=1.30 quota units (~0.59 RMB/img), ultra(xhigh/max (max currently renders using xhigh))=2.60 quota units (~1.17 RMB/img)
   - gpt-image-2.5-flare-2k: standard=1.36 quota units (~0.61 RMB/img), ultra(xhigh/max)=2.72 quota units (~1.22 RMB/img)
   - gpt-image-2.5-flare-4k: standard=1.4625 quota units (~0.66 RMB/img), ultra(xhigh/max)=2.925 quota units (~1.32 RMB/img)
   - gpt-image-2.5-sunburst-1k: standard=1.30 quota units (~0.59 RMB/img), ultra(xhigh/max)=2.60 quota units (~1.17 RMB/img)

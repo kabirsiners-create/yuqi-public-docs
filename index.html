@@ -278,7 +278,7 @@ content-type: application/json
         <tr><td>基础型号尺寸</td><td><code>1024x1024</code>、<code>1536x1024</code>、<code>1536x864</code>、<code>1536x1152</code>、<code>1152x1536</code>、<code>1280x1024</code>、<code>1024x1280</code>、<code>1536x656</code>、<code>1024x1536</code>、<code>auto</code></td></tr>
         <tr><td>K 档自定义尺寸</td><td><code>16px</code> 对齐的精确尺寸（<code>宽x高</code>，宽高均为正整数且为 16 的倍数），最长边不超过 <code>3840</code>、长短边比例不超过 <code>3:1</code>；总像素范围：1K 为 655,360–1,048,576，2K 为 655,360–4,194,304，4K 为 655,360–8,294,400</td></tr>
         <tr><td>默认正方形档位</td><td>1K：<code>1024x1024</code>；2K：<code>2048x2048</code>；4K：<code>2880x2880</code></td></tr>
-        <tr><td>K 档质量参数（<code>quality</code>）</td><td>六个 K 档标准档支持 <code>low</code>、<code>medium</code>、<code>high</code> 及不传（默认 <code>high</code>，三档同价）；超高档支持 <code>xhigh</code>、<code>max</code>（标准档 2 倍价）；其他值返回 HTTP <code>400</code>、不扣费；基础款 <code>gpt-image-2.5</code> 不支持 <code>quality</code></td></tr>
+        <tr><td>K 档质量参数（<code>quality</code>）</td><td>六个 K 档标准档支持 <code>low</code>、<code>medium</code>、<code>high</code> 及不传（默认 <code>high</code>，三档同价）；超高档支持 <code>xhigh</code>、<code>max</code>（当前按 xhigh 出图，标准档 2 倍价）；其他值返回 HTTP <code>400</code>、不扣费；基础款 <code>gpt-image-2.5</code> 不支持 <code>quality</code></td></tr>
         <tr><td>图生图输入</td><td>1–9 个真实上传文件；不接受 JSON 图片数组、Base64、图片 URL 或本地路径字符串</td></tr>
         <tr><td>图生图结果格式</td><td><code>response_format</code> 可省略；如发送，只允许 <code>url</code></td></tr>
         <tr><td>结果未知</td><td>保存请求时间、请求标识和已返回的任务标识；异步只查原任务，同步不得重新 POST</td></tr>
@@ -3066,7 +3066,8 @@ print(completion.choices[0].message.content)</code></pre>
           }
         }
       },
-      "note": "Standard tier: low/medium/high or omitted (defaults to high, same price). Ultra tier: xhigh/max (2x standard price). Other values return HTTP 400 with no charge. Base gpt-image-2.5 does not support quality."
+      "note": "Standard tier: low/medium/high or omitted (defaults to high, same price). Ultra tier: xhigh/max (2x standard price). Other values return HTTP 400 with no charge. Base gpt-image-2.5 does not support quality. Note: max currently renders using xhigh (same 2x price).",
+      "max_note": "max currently renders using xhigh (same 2x tier price)"
     }
   },
   "async_polling": {
@@ -10657,7 +10658,7 @@ print(completion.choices[0].message.content)</code></pre>
     ]
   }
 }
-</script>
+    </script>
       <p class="footer">中转服务开发者文档。API 地址以本页列出的域名为准。</p>
     </main>
   </div>

@@ -362,7 +362,8 @@
           }
         }
       },
-      "note": "Standard tier: low/medium/high or omitted (defaults to high, same price). Ultra tier: xhigh/max (2x standard price). Other values return HTTP 400 with no charge. Base gpt-image-2.5 does not support quality."
+      "note": "Standard tier: low/medium/high or omitted (defaults to high, same price). Ultra tier: xhigh/max (2x standard price). Other values return HTTP 400 with no charge. Base gpt-image-2.5 does not support quality. Note: max currently renders using xhigh (same 2x price).",
+      "max_note": "max currently renders using xhigh (same 2x tier price)"
     }
   },
   "async_polling": {
