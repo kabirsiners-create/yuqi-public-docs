@@ -153,7 +153,7 @@ Fixed parameter rules:
 - Image-to-image may omit both size and aspect_ratio only when all reference images have the same inspectable ratio. Otherwise the service returns HTTP 400 size_required; fix the original request and do not auto-resubmit it.
 - Square tier sizes are 1K=1024x1024, 2K=2048x2048, and 4K=2880x2880.
 - Quality for the six K-tier models (gpt-image-2.5-flare-1k/2k/4k, gpt-image-2.5-sunburst-1k/2k/4k):
-  - Standard tier (1x): quality=low, medium, high, or omitted (defaults to high); all three share the same standard price.
+  - Standard tier (1x): quality=low, medium, high, or omitted (defaults to high); all three are billed at the same standard price.
   - Ultra tier (2x): quality=xhigh or max (billed at 2x standard price; quality=max 当前按 xhigh 出图，价格不变).
   - Any other value returns HTTP 400 with no charge. Base gpt-image-2.5 does not support quality.
 - Supported ratios and custom sizes (six K-tier models): aspect_ratio supports 1:1, 9:16, 16:9, 3:4, 4:3, 2:3, 3:2 (plus 5:4, 4:5, 21:9, 7:6), or 16px-aligned WIDTHxHEIGHT with longest edge <= 3840 and aspect ratio <= 3:1.
