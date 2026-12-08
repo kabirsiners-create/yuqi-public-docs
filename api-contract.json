@@ -8005,7 +8005,7 @@
   },
   "autosync_live_catalog": {
     "pricing_page": "https://console.yuqitoken.cn/pricing",
-    "model_count": 167,
+    "model_count": 166,
     "models": [
       "LongCat-2.5",
       "agnes-3.0-flash",
@@ -8125,7 +8125,6 @@
       "minimax-m2.5",
       "minimax-m2.7",
       "minimax-m3",
-      "minimax-m3.1-flash",
       "mj2-midjourney",
       "mj2-midjourney-blend",
       "mj2-midjourney-describe",
