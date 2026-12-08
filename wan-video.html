@@ -7,4 +7,33 @@ Authorization: Bearer YOUR_API_KEY
 Content-Type: application/json
 
 {"model":"wan3.0-video-480p","prompt":"参考视频中的角色在雨中奔跑","duration":5,"reference_videos":["https://example.com/ref.mp4"],"reference_video_seconds":3}</code></pre><h2>查询任务</h2><pre><code>GET https://api.yuqitoken.cn/v1/videos/{task_id}
-Authorization: Bearer YOUR_API_KEY</code></pre></main></body></html>
+Authorization: Bearer YOUR_API_KEY</code></pre>
+<!-- happywan-video:section:start -->
+<hr>
+<h2 id="happywan">HappyWan 视频模型（即将开售，按输出秒数计费）</h2>
+<p>阿里系视频模型，按输出秒数计费（不另收参考视频费用）。实际开放状态与实时价格以<a href="https://console.yuqitoken.cn/pricing">本站价格页</a>为准。</p>
+<table><thead><tr><th>型号</th><th>分辨率</th><th>时长</th></tr></thead><tbody>
+<tr><td><code>happywan-480p</code></td><td>480P</td><td>2–45 秒（不传默认 5 秒）</td></tr>
+<tr><td><code>happywan-720p</code></td><td>720P</td><td>2–45 秒（不传默认 5 秒）</td></tr>
+<tr><td><code>happywan-1080p</code></td><td>1080P</td><td>2–45 秒（不传默认 5 秒）</td></tr>
+</tbody></table>
+<ul>
+<li><strong>精确型号与时长</strong>：<code>model</code> 填精确型号名（清晰度由型号锁定，传其他 <code>resolution</code> 不生效）；<code>prompt</code> 最长 20000 字符；<code>duration</code> 为 2–45 整数（不传默认 5 秒，超范围返回 HTTP 400）。</li>
+<li><strong>画面与可选参数</strong>：<code>aspect_ratio</code> 默认 <code>adaptive</code>（支持 <code>21:9</code> / <code>16:9</code> / <code>9:16</code> / <code>1:1</code> / <code>4:3</code> / <code>3:4</code>）；可选 <code>generate_audio</code>（默认出声，传 <code>false</code> 关闭）、<code>prompt_extend</code>（默认 <code>true</code>）、<code>seed</code>（<code>0–2147483647</code>）、<code>watermark</code>（默认 <code>false</code>）。</li>
+<li><strong>图生视频与参考素材（互斥）</strong>：图生视频使用 <code>first_image_url</code> / <code>last_image_url</code>（尾帧须配首帧）；参考素材使用 <code>reference_image_urls</code>（≤ 50）/ <code>reference_videos</code>（≤ 10）/ <code>reference_audios</code>（≤ 10），不另收参考视频费用；<strong>首尾帧与参考素材互斥，不能同时传入</strong>。</li>
+</ul>
+<h3>提交与查询示例</h3>
+<pre><code>POST https://api.yuqitoken.cn/v1/videos
+Authorization: Bearer YOUR_API_KEY
+Content-Type: application/json
+
+{
+  "model": "happywan-720p",
+  "prompt": "温暖的午后，阳光洒在窗台上，镜头缓慢推进。",
+  "duration": 8,
+  "aspect_ratio": "16:9"
+}</code></pre>
+<pre><code>GET https://api.yuqitoken.cn/v1/videos/{task_id}
+Authorization: Bearer YOUR_API_KEY</code></pre>
+<!-- happywan-video:section:end -->
+</main></body></html>

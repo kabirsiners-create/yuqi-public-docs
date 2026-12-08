@@ -444,6 +444,39 @@ curl -X POST "https://api.yuqitoken.cn/v1/videos" \
   &quot;model&quot;: &quot;flux-3-image-1.5k&quot;,
   &quot;prompt&quot;: &quot;一只纸鹤&quot;
 }</code></pre><h3>Wan 视频</h3><p><code>wan3.0-video-1080p</code>、<code>wan3.0-video-480p</code>、<code>wan3.0-video-720p</code></p><p>向 <code>POST /v1/videos</code> 发送 <code>model</code>、<code>prompt</code> 和整数 <code>duration</code>（2–30 秒）；型号名固定分辨率。保存返回的 <code>id</code>，使用同一站令牌 <code>GET /v1/videos/{task_id}</code> 查询。</p>
+<!-- happywan-video:section:start -->
+      <h2 id="happywan-video">HappyWan 阿里视频模型（按输出秒数三档）</h2>
+      <div class="callout"><b>状态：即将开售</b>精确型号为 <code>happywan-480p</code>（480P）、<code>happywan-720p</code>（720P）、<code>happywan-1080p</code>（1080P），归属厂商阿里巴巴。清晰度由型号锁定，传其他 <code>resolution</code> 不生效；实际开放状态与实时价格请以<a href="https://console.yuqitoken.cn/pricing">本站价格页</a>及页尾在售模型索引为准。</div>
+      <p>统一接口：<code>POST https://api.yuqitoken.cn/v1/videos</code> 下单，<code>GET https://api.yuqitoken.cn/v1/videos/{task_id}</code> 查单。按输出秒数计费，<strong>不另收参考视频费用</strong>。超时或结果未知时只查询原任务，不得自动补提第二单。</p>
+      <table><thead><tr><th>型号</th><th>锁定清晰度</th><th>时长（<code>duration</code>）</th><th>计费口径</th></tr></thead><tbody>
+        <tr><td><code>happywan-480p</code></td><td>480P</td><td>2–45 整数（不传默认 5 秒）</td><td>按输出秒数计费（不另收参考视频费用）</td></tr>
+        <tr><td><code>happywan-720p</code></td><td>720P</td><td>2–45 整数（不传默认 5 秒）</td><td>按输出秒数计费（不另收参考视频费用）</td></tr>
+        <tr><td><code>happywan-1080p</code></td><td>1080P</td><td>2–45 整数（不传默认 5 秒）</td><td>按输出秒数计费（不另收参考视频费用）</td></tr>
+      </tbody></table>
+      <table><thead><tr><th>参数</th><th>必填</th><th>类型与限制</th></tr></thead><tbody>
+        <tr><td><code>model</code></td><td>是</td><td>精确填写 <code>happywan-480p</code> / <code>happywan-720p</code> / <code>happywan-1080p</code>（清晰度由型号锁定）</td></tr>
+        <tr><td><code>prompt</code></td><td>是</td><td>视频描述，最长 20000 字符</td></tr>
+        <tr><td><code>duration</code></td><td>否</td><td>整数 <code>2–45</code>（单位秒）；不传默认 <code>5</code> 秒，超出范围返回 HTTP <code>400</code></td></tr>
+        <tr><td><code>aspect_ratio</code></td><td>否</td><td>默认 <code>adaptive</code>；支持 <code>adaptive</code> / <code>21:9</code> / <code>16:9</code> / <code>9:16</code> / <code>1:1</code> / <code>4:3</code> / <code>3:4</code></td></tr>
+        <tr><td><code>generate_audio</code></td><td>否</td><td>布尔，默认出声（<code>true</code>），传 <code>false</code> 关闭声音</td></tr>
+        <tr><td><code>prompt_extend</code></td><td>否</td><td>布尔，默认 <code>true</code></td></tr>
+        <tr><td><code>seed</code></td><td>否</td><td>整数 <code>0–2147483647</code></td></tr>
+        <tr><td><code>watermark</code></td><td>否</td><td>布尔，默认 <code>false</code></td></tr>
+        <tr><td><code>first_image_url</code> / <code>last_image_url</code></td><td>否</td><td>图生视频首尾帧 URL；可单传首帧，传尾帧必须同时提供首帧 <code>first_image_url</code></td></tr>
+        <tr><td><code>reference_image_urls</code> / <code>reference_videos</code> / <code>reference_audios</code></td><td>否</td><td>参考素材 URL 数组：参考图 ≤ 50 张、参考视频 ≤ 10 段、参考音频 ≤ 10 段；<strong>首尾帧与参考素材互斥，不能同时传入</strong></td></tr>
+      </tbody></table>
+      <h3>最小调用示例</h3>
+      <pre><button class="copy">复制</button><code>curl -X POST "https://api.yuqitoken.cn/v1/videos" \
+  -H "Authorization: Bearer $API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "happywan-720p",
+    "prompt": "温暖的午后，阳光洒在窗台上，镜头缓慢推进。",
+    "duration": 8,
+    "aspect_ratio": "16:9"
+  }'</code></pre>
+      <p>查询任务：<code>GET https://api.yuqitoken.cn/v1/videos/{task_id}</code>（携带同一本站 Bearer Key）。更多说明另见 <a href="./wan-video.html">Wan 视频专页</a>；价格请查看<a href="https://console.yuqitoken.cn/pricing">本站价格页</a>。</p>
+      <!-- happywan-video:section:end -->
 <h2 id="video-submission-20261128">视频提交</h2><p><code>gemini-omni-1.2-flash</code>、<code>omni-fast</code>、<code>omni-fast-no-water</code></p><p>向 <code>POST /v1/videos</code> 发送 JSON。请按下列格式提交请求。</p><pre><code>{
   &quot;model&quot;: &quot;gemini-omni-1.2-flash&quot;,
   &quot;prompt&quot;: &quot;海边灯塔的清晨&quot;,
@@ -10114,6 +10147,132 @@ print(completion.choices[0].message.content)</code></pre>
         "official_direct_o": "要字准、画面干净（海报中文小字、细腻细节）选官方直连（-o 型号），最大约 1536 像素、按实际用量计费",
         "k_tier": "要 4K 大图（如 2880x2880、2160x3840）选 K 档（1k/2k/4k）"
       }
+    },
+    "happywan_video_20261208": {
+      "models": [
+        "happywan-480p",
+        "happywan-720p",
+        "happywan-1080p"
+      ],
+      "vendor": "阿里巴巴",
+      "availability": "upcoming_check_live_catalog",
+      "resolution_by_model": {
+        "happywan-480p": "480P",
+        "happywan-720p": "720P",
+        "happywan-1080p": "1080P"
+      },
+      "billing": "按输出秒数计费（不另收参考视频费用）；实时价格见本站价格页",
+      "pricing_page": "https://console.yuqitoken.cn/pricing",
+      "endpoints": [
+        {
+          "method": "POST",
+          "path": "/v1/videos",
+          "url": "https://api.yuqitoken.cn/v1/videos"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/videos/{task_id}",
+          "url": "https://api.yuqitoken.cn/v1/videos/{task_id}"
+        }
+      ],
+      "parameters": {
+        "model": {
+          "type": "string",
+          "required": true,
+          "enum": [
+            "happywan-480p",
+            "happywan-720p",
+            "happywan-1080p"
+          ],
+          "note": "清晰度由型号锁定，传其他 resolution 不生效"
+        },
+        "prompt": {
+          "type": "string",
+          "required": true,
+          "maxLength": 20000
+        },
+        "duration": {
+          "type": "integer",
+          "required": false,
+          "minimum": 2,
+          "maximum": 45,
+          "default": 5,
+          "note": "超范围返回 HTTP 400"
+        },
+        "aspect_ratio": {
+          "type": "string",
+          "required": false,
+          "default": "adaptive",
+          "enum": [
+            "adaptive",
+            "21:9",
+            "16:9",
+            "9:16",
+            "1:1",
+            "4:3",
+            "3:4"
+          ]
+        },
+        "generate_audio": {
+          "type": "boolean",
+          "required": false,
+          "default": true
+        },
+        "prompt_extend": {
+          "type": "boolean",
+          "required": false,
+          "default": true
+        },
+        "seed": {
+          "type": "integer",
+          "required": false,
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "watermark": {
+          "type": "boolean",
+          "required": false,
+          "default": false
+        },
+        "first_image_url": {
+          "type": "string",
+          "required": false,
+          "note": "图生视频首帧；与参考素材互斥"
+        },
+        "last_image_url": {
+          "type": "string",
+          "required": false,
+          "note": "图生视频尾帧，必须同时提供 first_image_url；与参考素材互斥"
+        },
+        "reference_image_urls": {
+          "type": "array",
+          "required": false,
+          "maxItems": 50,
+          "note": "与首尾帧互斥"
+        },
+        "reference_videos": {
+          "type": "array",
+          "required": false,
+          "maxItems": 10,
+          "note": "与首尾帧互斥；不另收参考视频费用"
+        },
+        "reference_audios": {
+          "type": "array",
+          "required": false,
+          "maxItems": 10,
+          "note": "与首尾帧互斥"
+        }
+      },
+      "mutual_exclusion": [
+        "first_image_url/last_image_url",
+        "reference_image_urls/reference_videos/reference_audios"
+      ],
+      "example": {
+        "model": "happywan-720p",
+        "prompt": "温暖的午后，阳光洒在窗台上，镜头缓慢推进。",
+        "duration": 8,
+        "aspect_ratio": "16:9"
+      }
     }
   },
   "constraints": {
@@ -10926,6 +11085,132 @@ print(completion.choices[0].message.content)</code></pre>
     "selection_guide": {
       "official_direct_o": "要字准、画面干净（海报中文小字、细腻细节）选官方直连（-o 型号），最大约 1536 像素、按实际用量计费",
       "k_tier": "要 4K 大图（如 2880x2880、2160x3840）选 K 档（1k/2k/4k）"
+    }
+  },
+  "happywan_video_routing": {
+    "models": [
+      "happywan-480p",
+      "happywan-720p",
+      "happywan-1080p"
+    ],
+    "vendor": "阿里巴巴",
+    "availability": "upcoming_check_live_catalog",
+    "resolution_by_model": {
+      "happywan-480p": "480P",
+      "happywan-720p": "720P",
+      "happywan-1080p": "1080P"
+    },
+    "billing": "按输出秒数计费（不另收参考视频费用）；实时价格见本站价格页",
+    "pricing_page": "https://console.yuqitoken.cn/pricing",
+    "endpoints": [
+      {
+        "method": "POST",
+        "path": "/v1/videos",
+        "url": "https://api.yuqitoken.cn/v1/videos"
+      },
+      {
+        "method": "GET",
+        "path": "/v1/videos/{task_id}",
+        "url": "https://api.yuqitoken.cn/v1/videos/{task_id}"
+      }
+    ],
+    "parameters": {
+      "model": {
+        "type": "string",
+        "required": true,
+        "enum": [
+          "happywan-480p",
+          "happywan-720p",
+          "happywan-1080p"
+        ],
+        "note": "清晰度由型号锁定，传其他 resolution 不生效"
+      },
+      "prompt": {
+        "type": "string",
+        "required": true,
+        "maxLength": 20000
+      },
+      "duration": {
+        "type": "integer",
+        "required": false,
+        "minimum": 2,
+        "maximum": 45,
+        "default": 5,
+        "note": "超范围返回 HTTP 400"
+      },
+      "aspect_ratio": {
+        "type": "string",
+        "required": false,
+        "default": "adaptive",
+        "enum": [
+          "adaptive",
+          "21:9",
+          "16:9",
+          "9:16",
+          "1:1",
+          "4:3",
+          "3:4"
+        ]
+      },
+      "generate_audio": {
+        "type": "boolean",
+        "required": false,
+        "default": true
+      },
+      "prompt_extend": {
+        "type": "boolean",
+        "required": false,
+        "default": true
+      },
+      "seed": {
+        "type": "integer",
+        "required": false,
+        "minimum": 0,
+        "maximum": 2147483647
+      },
+      "watermark": {
+        "type": "boolean",
+        "required": false,
+        "default": false
+      },
+      "first_image_url": {
+        "type": "string",
+        "required": false,
+        "note": "图生视频首帧；与参考素材互斥"
+      },
+      "last_image_url": {
+        "type": "string",
+        "required": false,
+        "note": "图生视频尾帧，必须同时提供 first_image_url；与参考素材互斥"
+      },
+      "reference_image_urls": {
+        "type": "array",
+        "required": false,
+        "maxItems": 50,
+        "note": "与首尾帧互斥"
+      },
+      "reference_videos": {
+        "type": "array",
+        "required": false,
+        "maxItems": 10,
+        "note": "与首尾帧互斥；不另收参考视频费用"
+      },
+      "reference_audios": {
+        "type": "array",
+        "required": false,
+        "maxItems": 10,
+        "note": "与首尾帧互斥"
+      }
+    },
+    "mutual_exclusion": [
+      "first_image_url/last_image_url",
+      "reference_image_urls/reference_videos/reference_audios"
+    ],
+    "example": {
+      "model": "happywan-720p",
+      "prompt": "温暖的午后，阳光洒在窗台上，镜头缓慢推进。",
+      "duration": 8,
+      "aspect_ratio": "16:9"
     }
   }
 }
