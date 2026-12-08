@@ -8005,7 +8005,7 @@
   },
   "autosync_live_catalog": {
     "pricing_page": "https://console.yuqitoken.cn/pricing",
-    "model_count": 163,
+    "model_count": 167,
     "models": [
       "LongCat-2.5",
       "agnes-3.0-flash",
@@ -8100,6 +8100,9 @@
       "grok-video-1.5-1080p",
       "grok-video-1.5-480p",
       "grok-video-1.5-720p",
+      "happywan-1080p",
+      "happywan-480p",
+      "happywan-720p",
       "hy4",
       "image2",
       "kimi-k2.5",
@@ -8122,6 +8125,7 @@
       "minimax-m2.5",
       "minimax-m2.7",
       "minimax-m3",
+      "minimax-m3.1-flash",
       "mj2-midjourney",
       "mj2-midjourney-blend",
       "mj2-midjourney-describe",
