@@ -7376,7 +7376,7 @@
         "happywan-1080p"
       ],
       "vendor": "阿里巴巴",
-      "availability": "upcoming_check_live_catalog",
+      "availability": "listed_in_current_catalog",
       "resolution_by_model": {
         "happywan-480p": "480P",
         "happywan-720p": "720P",
@@ -8304,7 +8304,7 @@
       "happywan-1080p"
     ],
     "vendor": "阿里巴巴",
-    "availability": "upcoming_check_live_catalog",
+    "availability": "listed_in_current_catalog",
     "resolution_by_model": {
       "happywan-480p": "480P",
       "happywan-720p": "720P",

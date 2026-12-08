@@ -446,7 +446,7 @@ curl -X POST "https://api.yuqitoken.cn/v1/videos" \
 }</code></pre><h3>Wan 视频</h3><p><code>wan3.0-video-1080p</code>、<code>wan3.0-video-480p</code>、<code>wan3.0-video-720p</code></p><p>向 <code>POST /v1/videos</code> 发送 <code>model</code>、<code>prompt</code> 和整数 <code>duration</code>（2–30 秒）；型号名固定分辨率。保存返回的 <code>id</code>，使用同一站令牌 <code>GET /v1/videos/{task_id}</code> 查询。</p>
 <!-- happywan-video:section:start -->
       <h2 id="happywan-video">HappyWan 阿里视频模型（按输出秒数三档）</h2>
-      <div class="callout"><b>状态：即将开售</b>精确型号为 <code>happywan-480p</code>（480P）、<code>happywan-720p</code>（720P）、<code>happywan-1080p</code>（1080P），归属厂商阿里巴巴。清晰度由型号锁定，传其他 <code>resolution</code> 不生效；实际开放状态与实时价格请以<a href="https://console.yuqitoken.cn/pricing">本站价格页</a>及页尾在售模型索引为准。</div>
+      <div class="callout"><b>状态：在售</b>精确型号为 <code>happywan-480p</code>（480P）、<code>happywan-720p</code>（720P）、<code>happywan-1080p</code>（1080P），归属厂商阿里巴巴。清晰度由型号锁定，传其他 <code>resolution</code> 不生效；实时价格请以<a href="https://console.yuqitoken.cn/pricing">本站价格页</a>及页尾在售模型索引为准。</div>
       <p>统一接口：<code>POST https://api.yuqitoken.cn/v1/videos</code> 下单，<code>GET https://api.yuqitoken.cn/v1/videos/{task_id}</code> 查单。按输出秒数计费，<strong>不另收参考视频费用</strong>。超时或结果未知时只查询原任务，不得自动补提第二单。</p>
       <table><thead><tr><th>型号</th><th>锁定清晰度</th><th>时长（<code>duration</code>）</th><th>计费口径</th></tr></thead><tbody>
         <tr><td><code>happywan-480p</code></td><td>480P</td><td>2–45 整数（不传默认 5 秒）</td><td>按输出秒数计费（不另收参考视频费用）</td></tr>
@@ -10155,7 +10155,7 @@ print(completion.choices[0].message.content)</code></pre>
         "happywan-1080p"
       ],
       "vendor": "阿里巴巴",
-      "availability": "upcoming_check_live_catalog",
+      "availability": "listed_in_current_catalog",
       "resolution_by_model": {
         "happywan-480p": "480P",
         "happywan-720p": "720P",
@@ -11083,7 +11083,7 @@ print(completion.choices[0].message.content)</code></pre>
       "happywan-1080p"
     ],
     "vendor": "阿里巴巴",
-    "availability": "upcoming_check_live_catalog",
+    "availability": "listed_in_current_catalog",
     "resolution_by_model": {
       "happywan-480p": "480P",
       "happywan-720p": "720P",

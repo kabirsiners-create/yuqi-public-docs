@@ -255,8 +255,8 @@ POST /v1/videos: model, prompt, integer duration 2–30 seconds; poll GET /v1/vi
 
 
 
-## HappyWan Video Models (Alibaba, per output second; upcoming)
-Models: happywan-480p (480P), happywan-720p (720P), happywan-1080p (1080P). Check live availability and pricing on https://console.yuqitoken.cn/pricing.
+## HappyWan Video Models (Alibaba, per output second; onsale)
+Models: happywan-480p (480P), happywan-720p (720P), happywan-1080p (1080P). Live pricing on https://console.yuqitoken.cn/pricing.
 Endpoints: POST https://api.yuqitoken.cn/v1/videos -> GET https://api.yuqitoken.cn/v1/videos/{task_id}. Billed per output second only (no extra fee for reference videos).
 Parameters: model* (locks resolution; resolution param ignored), prompt* (<=20000 chars), duration (integer 2-45, default 5, out-of-range returns HTTP 400), aspect_ratio (default adaptive; supports 21:9, 16:9, 9:16, 1:1, 4:3, 3:4), generate_audio (default true), prompt_extend (default true), seed (0-2147483647), watermark (default false).
 Image-to-video & references: first_image_url / last_image_url (last_image_url requires first_image_url); reference_image_urls (<=50), reference_videos (<=10), reference_audios (<=10). First/last frame fields and reference asset fields are mutually exclusive.
