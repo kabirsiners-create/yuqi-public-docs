@@ -161,12 +161,12 @@ Fixed parameter rules:
 - Example (image-to-image multipart with high and 9:16): POST https://direct-api.yuqitoken.cn/v1/images/edits -F model=gpt-image-2.5-sunburst-4k -F aspect_ratio=9:16 -F quality=high -F image[]=@./reference.png -F response_format=url
 - FAQ (small Chinese text on posters): Prefer official-direct (-o) models first (e.g. gpt-image-2.5-sunburst-o, gpt-image-2.6-sunburst-o) for clean typography; if you need 4K K-tier, start with default high (standard tier), then quality=xhigh (2x; max 当前按 xhigh 出图，价格不变); for very dense or tiny text, generate a clean base image and overlay typography in post-production.
 - Two-tier reference pricing (default group; live pricing page: https://console.yuqitoken.cn/pricing):
-  - gpt-image-2.5-flare-1k: standard=1.30 quota units (~0.59 RMB/img), ultra(xhigh/max (max currently renders using xhigh))=2.60 quota units (~1.17 RMB/img)
-  - gpt-image-2.5-flare-2k: standard=1.36 quota units (~0.61 RMB/img), ultra(xhigh/max)=2.72 quota units (~1.22 RMB/img)
-  - gpt-image-2.5-flare-4k: standard=1.4625 quota units (~0.66 RMB/img), ultra(xhigh/max)=2.925 quota units (~1.32 RMB/img)
-  - gpt-image-2.5-sunburst-1k: standard=1.30 quota units (~0.59 RMB/img), ultra(xhigh/max)=2.60 quota units (~1.17 RMB/img)
-  - gpt-image-2.5-sunburst-2k: standard=1.36 quota units (~0.61 RMB/img), ultra(xhigh/max)=2.72 quota units (~1.22 RMB/img)
-  - gpt-image-2.5-sunburst-4k: standard=1.4625 quota units (~0.66 RMB/img), ultra(xhigh/max)=2.925 quota units (~1.32 RMB/img)
+  - gpt-image-2.5-flare-1k: standard=0.711111 quota units (~0.32 RMB/img), ultra(xhigh/max (max currently renders using xhigh))=1.422222 quota units (~0.64 RMB/img)
+  - gpt-image-2.5-flare-2k: standard=0.80 quota units (~0.36 RMB/img), ultra(xhigh/max)=1.60 quota units (~0.72 RMB/img)
+  - gpt-image-2.5-flare-4k: standard=0.888889 quota units (~0.40 RMB/img), ultra(xhigh/max)=1.777778 quota units (~0.80 RMB/img)
+  - gpt-image-2.5-sunburst-1k: standard=0.80 quota units (~0.36 RMB/img), ultra(xhigh/max)=1.60 quota units (~0.72 RMB/img)
+  - gpt-image-2.5-sunburst-2k: standard=0.888889 quota units (~0.40 RMB/img), ultra(xhigh/max)=1.777778 quota units (~0.80 RMB/img)
+  - gpt-image-2.5-sunburst-4k: standard=0.977778 quota units (~0.44 RMB/img), ultra(xhigh/max)=1.955556 quota units (~0.88 RMB/img)
 - Image-to-image accepts actual multipart file uploads only. Do not send a JSON image array, Base64, image URL, or local path string.
 - Image-to-image response_format may be omitted; if present, it must equal url.
 - The separate synchronous model image2 keeps its single file field image. Never apply image[] to image2, and never apply image to GPT Image 2.5.

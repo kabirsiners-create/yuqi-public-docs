@@ -327,40 +327,40 @@
         "pricing_page": "https://console.yuqitoken.cn/pricing",
         "default_group_models": {
           "gpt-image-2.5-flare-1k": {
-            "standard_quota_units": "1.30",
-            "standard_rmb_approx": "0.59",
-            "ultra_quota_units": "2.60",
-            "ultra_rmb_approx": "1.17"
+            "standard_quota_units": "0.711111",
+            "standard_rmb_approx": "0.32",
+            "ultra_quota_units": "1.422222",
+            "ultra_rmb_approx": "0.64"
           },
           "gpt-image-2.5-flare-2k": {
-            "standard_quota_units": "1.36",
-            "standard_rmb_approx": "0.61",
-            "ultra_quota_units": "2.72",
-            "ultra_rmb_approx": "1.22"
+            "standard_quota_units": "0.80",
+            "standard_rmb_approx": "0.36",
+            "ultra_quota_units": "1.60",
+            "ultra_rmb_approx": "0.72"
           },
           "gpt-image-2.5-flare-4k": {
-            "standard_quota_units": "1.4625",
-            "standard_rmb_approx": "0.66",
-            "ultra_quota_units": "2.925",
-            "ultra_rmb_approx": "1.32"
+            "standard_quota_units": "0.888889",
+            "standard_rmb_approx": "0.40",
+            "ultra_quota_units": "1.777778",
+            "ultra_rmb_approx": "0.80"
           },
           "gpt-image-2.5-sunburst-1k": {
-            "standard_quota_units": "1.30",
-            "standard_rmb_approx": "0.59",
-            "ultra_quota_units": "2.60",
-            "ultra_rmb_approx": "1.17"
+            "standard_quota_units": "0.80",
+            "standard_rmb_approx": "0.36",
+            "ultra_quota_units": "1.60",
+            "ultra_rmb_approx": "0.72"
           },
           "gpt-image-2.5-sunburst-2k": {
-            "standard_quota_units": "1.36",
-            "standard_rmb_approx": "0.61",
-            "ultra_quota_units": "2.72",
-            "ultra_rmb_approx": "1.22"
+            "standard_quota_units": "0.888889",
+            "standard_rmb_approx": "0.40",
+            "ultra_quota_units": "1.777778",
+            "ultra_rmb_approx": "0.80"
           },
           "gpt-image-2.5-sunburst-4k": {
-            "standard_quota_units": "1.4625",
-            "standard_rmb_approx": "0.66",
-            "ultra_quota_units": "2.925",
-            "ultra_rmb_approx": "1.32"
+            "standard_quota_units": "0.977778",
+            "standard_rmb_approx": "0.44",
+            "ultra_quota_units": "1.955556",
+            "ultra_rmb_approx": "0.88"
           }
         }
       },

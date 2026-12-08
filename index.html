@@ -226,12 +226,12 @@ content-type: application/json
       <h3>六个 K 档两档参考价（默认组）</h3>
       <p>以下两档参考价按本站实时价格目录读回，最终结算与分组倍率请以<a href="https://console.yuqitoken.cn/pricing">本站价格页</a>为准。</p>
       <table><thead><tr><th>型号</th><th>标准档（不传默认 <code>high</code>，含 <code>low</code> / <code>medium</code> / <code>high</code>）</th><th>超高档（<code>xhigh</code> / <code>max</code>，max 当前按 xhigh 出图，价格不变，2 倍价）</th></tr></thead><tbody>
-        <tr><td><code>gpt-image-2.5-flare-1k</code></td><td><code>1.30</code> 额度/张（约 0.59 元/张）</td><td><code>2.60</code> 额度/张（约 1.17 元/张）</td></tr>
-        <tr><td><code>gpt-image-2.5-flare-2k</code></td><td><code>1.36</code> 额度/张（约 0.61 元/张）</td><td><code>2.72</code> 额度/张（约 1.22 元/张）</td></tr>
-        <tr><td><code>gpt-image-2.5-flare-4k</code></td><td><code>1.4625</code> 额度/张（约 0.66 元/张）</td><td><code>2.925</code> 额度/张（约 1.32 元/张）</td></tr>
-        <tr><td><code>gpt-image-2.5-sunburst-1k</code></td><td><code>1.30</code> 额度/张（约 0.59 元/张）</td><td><code>2.60</code> 额度/张（约 1.17 元/张）</td></tr>
-        <tr><td><code>gpt-image-2.5-sunburst-2k</code></td><td><code>1.36</code> 额度/张（约 0.61 元/张）</td><td><code>2.72</code> 额度/张（约 1.22 元/张）</td></tr>
-        <tr><td><code>gpt-image-2.5-sunburst-4k</code></td><td><code>1.4625</code> 额度/张（约 0.66 元/张）</td><td><code>2.925</code> 额度/张（约 1.32 元/张）</td></tr>
+        <tr><td><code>gpt-image-2.5-flare-1k</code></td><td><code>0.711111</code> 额度/张（约 0.32 元/张）</td><td><code>1.422222</code> 额度/张（约 0.64 元/张）</td></tr>
+        <tr><td><code>gpt-image-2.5-flare-2k</code></td><td><code>0.80</code> 额度/张（约 0.36 元/张）</td><td><code>1.60</code> 额度/张（约 0.72 元/张）</td></tr>
+        <tr><td><code>gpt-image-2.5-flare-4k</code></td><td><code>0.888889</code> 额度/张（约 0.40 元/张）</td><td><code>1.777778</code> 额度/张（约 0.80 元/张）</td></tr>
+        <tr><td><code>gpt-image-2.5-sunburst-1k</code></td><td><code>0.80</code> 额度/张（约 0.36 元/张）</td><td><code>1.60</code> 额度/张（约 0.72 元/张）</td></tr>
+        <tr><td><code>gpt-image-2.5-sunburst-2k</code></td><td><code>0.888889</code> 额度/张（约 0.40 元/张）</td><td><code>1.777778</code> 额度/张（约 0.80 元/张）</td></tr>
+        <tr><td><code>gpt-image-2.5-sunburst-4k</code></td><td><code>0.977778</code> 额度/张（约 0.44 元/张）</td><td><code>1.955556</code> 额度/张（约 0.88 元/张）</td></tr>
       </tbody></table>
 
       <h3>接法 A：异步文生图</h3>
@@ -3106,40 +3106,40 @@ print(completion.choices[0].message.content)</code></pre>
         "pricing_page": "https://console.yuqitoken.cn/pricing",
         "default_group_models": {
           "gpt-image-2.5-flare-1k": {
-            "standard_quota_units": "1.30",
-            "standard_rmb_approx": "0.59",
-            "ultra_quota_units": "2.60",
-            "ultra_rmb_approx": "1.17"
+            "standard_quota_units": "0.711111",
+            "standard_rmb_approx": "0.32",
+            "ultra_quota_units": "1.422222",
+            "ultra_rmb_approx": "0.64"
           },
           "gpt-image-2.5-flare-2k": {
-            "standard_quota_units": "1.36",
-            "standard_rmb_approx": "0.61",
-            "ultra_quota_units": "2.72",
-            "ultra_rmb_approx": "1.22"
+            "standard_quota_units": "0.80",
+            "standard_rmb_approx": "0.36",
+            "ultra_quota_units": "1.60",
+            "ultra_rmb_approx": "0.72"
           },
           "gpt-image-2.5-flare-4k": {
-            "standard_quota_units": "1.4625",
-            "standard_rmb_approx": "0.66",
-            "ultra_quota_units": "2.925",
-            "ultra_rmb_approx": "1.32"
+            "standard_quota_units": "0.888889",
+            "standard_rmb_approx": "0.40",
+            "ultra_quota_units": "1.777778",
+            "ultra_rmb_approx": "0.80"
           },
           "gpt-image-2.5-sunburst-1k": {
-            "standard_quota_units": "1.30",
-            "standard_rmb_approx": "0.59",
-            "ultra_quota_units": "2.60",
-            "ultra_rmb_approx": "1.17"
+            "standard_quota_units": "0.80",
+            "standard_rmb_approx": "0.36",
+            "ultra_quota_units": "1.60",
+            "ultra_rmb_approx": "0.72"
           },
           "gpt-image-2.5-sunburst-2k": {
-            "standard_quota_units": "1.36",
-            "standard_rmb_approx": "0.61",
-            "ultra_quota_units": "2.72",
-            "ultra_rmb_approx": "1.22"
+            "standard_quota_units": "0.888889",
+            "standard_rmb_approx": "0.40",
+            "ultra_quota_units": "1.777778",
+            "ultra_rmb_approx": "0.80"
           },
           "gpt-image-2.5-sunburst-4k": {
-            "standard_quota_units": "1.4625",
-            "standard_rmb_approx": "0.66",
-            "ultra_quota_units": "2.925",
-            "ultra_rmb_approx": "1.32"
+            "standard_quota_units": "0.977778",
+            "standard_rmb_approx": "0.44",
+            "ultra_quota_units": "1.955556",
+            "ultra_rmb_approx": "0.88"
           }
         }
       },
