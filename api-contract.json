@@ -8005,7 +8005,7 @@
   },
   "autosync_live_catalog": {
     "pricing_page": "https://console.yuqitoken.cn/pricing",
-    "model_count": 167,
+    "model_count": 166,
     "models": [
       "LongCat-2.5",
       "agnes-3.0-flash",
@@ -8165,7 +8165,6 @@
       "sd7-seedance-2.0-1080p",
       "sd7-seedance-2.0-720p",
       "sensenova-6.8-flash-lite",
-      "step-3.7-flash",
       "step-5",
       "text-embedding-v4",
       "tripo3d-p1",
