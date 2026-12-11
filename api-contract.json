@@ -8005,7 +8005,7 @@
   },
   "autosync_live_catalog": {
     "pricing_page": "https://console.yuqitoken.cn/pricing",
-    "model_count": 166,
+    "model_count": 164,
     "models": [
       "LongCat-2.5",
       "agnes-3.0-flash",
@@ -8107,7 +8107,6 @@
       "image2",
       "kimi-k2.5",
       "kimi-k2.6",
-      "kimi-k2.7-code",
       "kimi-k2.8-preview",
       "kimi-k3",
       "kimi-k3.1-pro",
@@ -8159,7 +8158,6 @@
       "qwen3-rerank",
       "qwen3.7-max",
       "qwen3.8-flash",
-      "qwen4-max",
       "sd17-seedance-2.0",
       "sd26-seedance-2.5-flash",
       "sd7-seedance-2.0-1080p",
