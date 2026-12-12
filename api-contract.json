@@ -8005,7 +8005,7 @@
   },
   "autosync_live_catalog": {
     "pricing_page": "https://console.yuqitoken.cn/pricing",
-    "model_count": 166,
+    "model_count": 167,
     "models": [
       "LongCat-2.5",
       "agnes-3.0-flash",
@@ -8064,6 +8064,7 @@
       "gpt-6.1-terra",
       "gpt-6.2-astra",
       "gpt-6.2-sol",
+      "gpt-6.3-astra",
       "gpt-image-2",
       "gpt-image-2-1K-medium",
       "gpt-image-2-2K",
