@@ -8005,7 +8005,7 @@
   },
   "autosync_live_catalog": {
     "pricing_page": "https://console.yuqitoken.cn/pricing",
-    "model_count": 164,
+    "model_count": 166,
     "models": [
       "LongCat-2.5",
       "agnes-3.0-flash",
@@ -8143,6 +8143,9 @@
       "nano_banana_2",
       "nano_banana_2-2K",
       "nano_banana_2-4K",
+      "nano_banana_3",
+      "nano_banana_3-2K",
+      "nano_banana_3-4K",
       "nano_banana_pro-1K",
       "nano_banana_pro-2K",
       "nano_banana_pro-4K",
@@ -8162,7 +8165,6 @@
       "sd26-seedance-2.5-flash",
       "sd7-seedance-2.0-1080p",
       "sd7-seedance-2.0-720p",
-      "sensenova-6.8-flash-lite",
       "step-5",
       "text-embedding-v4",
       "tripo3d-p1",
