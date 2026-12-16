@@ -5444,13 +5444,12 @@
           "as-gemini-4-carbon",
           "as-gemini-4-hydrogen",
           "codex-auto-review",
-          "deepseek-v4-flash",
-          "deepseek-v4-flash-0731",
-          "deepseek-v4-flash-vision",
           "deepseek-v4-pro",
-          "deepseek-v4-pro-0813",
-          "deepseek-v4.1-flash",
+          "deepseek-v4-pro-official-key",
           "deepseek-v4.1-flash-1017",
+          "deepseek-v4.1-flash-1017-official-key",
+          "deepseek-v4.1-flash-1214",
+          "deepseek-v4.1-flash-1214-official-key",
           "gemini-3-flash",
           "gemini-3.1-flash-lite",
           "gemini-3.1-pro-preview",
@@ -8018,12 +8017,12 @@
       "claude-opus-5-5",
       "claude-sonnet-5",
       "codex-auto-review",
-      "deepseek-v4-flash",
-      "deepseek-v4-flash-0731",
-      "deepseek-v4-flash-vision",
       "deepseek-v4-pro",
-      "deepseek-v4-pro-0813",
+      "deepseek-v4-pro-official-key",
       "deepseek-v4.1-flash-1017",
+      "deepseek-v4.1-flash-1017-official-key",
+      "deepseek-v4.1-flash-1214",
+      "deepseek-v4.1-flash-1214-official-key",
       "doubao-seedream-5-0-pro",
       "doubao-seedream-5-5",
       "flux-3-image-1.5k",
@@ -8424,6 +8423,89 @@
       "prompt": "温暖的午后，阳光洒在窗台上，镜头缓慢推进。",
       "duration": 8,
       "aspect_ratio": "16:9"
+    }
+  },
+  "deepseek_text_routing": {
+    "models": [
+      "deepseek-v4-pro",
+      "deepseek-v4-pro-official-key",
+      "deepseek-v4.1-flash-1017",
+      "deepseek-v4.1-flash-1017-official-key",
+      "deepseek-v4.1-flash-1214",
+      "deepseek-v4.1-flash-1214-official-key"
+    ],
+    "vendor": "DeepSeek",
+    "availability": "listed_in_current_catalog",
+    "tiers": {
+      "standard": {
+        "label": "标准版",
+        "models": [
+          "deepseek-v4-pro",
+          "deepseek-v4.1-flash-1214",
+          "deepseek-v4.1-flash-1017"
+        ],
+        "note": "标准版，按 Token 计费，1M 上下文，支持思考模式和工具调用，v4.1-flash 支持图像理解"
+      },
+      "official_key": {
+        "label": "官Key版",
+        "models": [
+          "deepseek-v4-pro-official-key",
+          "deepseek-v4.1-flash-1214-official-key",
+          "deepseek-v4.1-flash-1017-official-key"
+        ],
+        "note": "官Key版（纯官方 Key），型号名带 -official-key 后缀，1M 上下文，支持思考模式和工具调用，v4.1-flash 支持图像理解"
+      }
+    },
+    "model_details": {
+      "deepseek-v4-pro": {
+        "tier": "标准版",
+        "context_window": "1M",
+        "thinking": true,
+        "tool_calls": true,
+        "vision": false
+      },
+      "deepseek-v4.1-flash-1214": {
+        "tier": "标准版",
+        "context_window": "1M",
+        "thinking": true,
+        "tool_calls": true,
+        "vision": true
+      },
+      "deepseek-v4.1-flash-1017": {
+        "tier": "标准版",
+        "context_window": "1M",
+        "thinking": true,
+        "tool_calls": true,
+        "vision": true
+      },
+      "deepseek-v4-pro-official-key": {
+        "tier": "官Key版",
+        "context_window": "1M",
+        "thinking": true,
+        "tool_calls": true,
+        "vision": false
+      },
+      "deepseek-v4.1-flash-1214-official-key": {
+        "tier": "官Key版",
+        "context_window": "1M",
+        "thinking": true,
+        "tool_calls": true,
+        "vision": true
+      },
+      "deepseek-v4.1-flash-1017-official-key": {
+        "tier": "官Key版",
+        "context_window": "1M",
+        "thinking": true,
+        "tool_calls": true,
+        "vision": true
+      }
+    },
+    "billing": "按 Token 计费；实时价格见本站价格页",
+    "pricing_page": "https://console.yuqitoken.cn/pricing",
+    "endpoint": {
+      "method": "POST",
+      "path": "/v1/chat/completions",
+      "url": "https://api.yuqitoken.cn/v1/chat/completions"
     }
   }
 }
