@@ -8004,7 +8004,7 @@
   },
   "autosync_live_catalog": {
     "pricing_page": "https://console.yuqitoken.cn/pricing",
-    "model_count": 166,
+    "model_count": 162,
     "models": [
       "LongCat-2.5",
       "agnes-3.0-flash",
@@ -8104,8 +8104,6 @@
       "happywan-720p",
       "hy4",
       "image2",
-      "kimi-k2.5",
-      "kimi-k2.6",
       "kimi-k2.8-preview",
       "kimi-k3",
       "kimi-k3.1-pro",
@@ -8120,7 +8118,6 @@
       "mimo-v2.5-pro",
       "mimo-v2.6-flash",
       "mimo-v2.6-pro",
-      "minimax-m2.5",
       "minimax-m2.7",
       "minimax-m3",
       "mj2-midjourney",
@@ -8165,7 +8162,6 @@
       "sd7-seedance-2.0-720p",
       "sensenova-6.8-flash-lite",
       "step-5",
-      "text-embedding-v4",
       "tripo3d-p1",
       "tripo3d-p2",
       "tripo3d-v3.1",
