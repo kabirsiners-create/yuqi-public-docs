@@ -8002,7 +8002,7 @@
   },
   "autosync_live_catalog": {
     "pricing_page": "https://console.yuqitoken.cn/pricing",
-    "model_count": 160,
+    "model_count": 162,
     "models": [
       "LongCat-2.5",
       "agnes-3.0-flash",
@@ -8013,6 +8013,7 @@
       "claude-fable-5-2",
       "claude-opus-5",
       "claude-opus-5-5",
+      "claude-opus-5-6",
       "claude-sonnet-5",
       "deepseek-v4-pro",
       "deepseek-v4-pro-official-key",
@@ -8040,6 +8041,7 @@
       "gemini-4-carbon",
       "gemini-4-hydrogen",
       "gemini-4-neon",
+      "gemini-helium",
       "gemini-omni-1.2-flash",
       "gemini-stt",
       "gemini-tts",
