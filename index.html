@@ -76,7 +76,7 @@ https://api.yuqitoken.cn
       <h2 id="models">模型与接口</h2>
       <p>模型名必须与本页 machine contract 完全一致，大小写、下划线和连字符不可改写。模型广场只用于查看客户价格；模型是否可调用只能以本页 contract 的 <code>availability</code> 与 <code>call_action</code> 为准。</p>
       <table><thead><tr><th>场景</th><th>实际模型示例</th><th>接口</th></tr></thead><tbody>
-        <tr><td>GPT 文字、代码、推理</td><td><code>gpt-5.5</code>、<code>gpt-5.6-sol</code>、<code>gpt-5.6-terra</code>、<code>gpt-6-astra</code>、<code>gpt-6-sol</code>（当前 configuration_ready）</td><td><code>POST /v1/chat/completions</code> 或 <code>POST /v1/responses</code></td></tr>
+        <tr><td>GPT 文字、代码、推理</td><td><code>gpt-5.5</code>、<code>gpt-6-astra</code>、<code>gpt-6-sol</code>（当前 configuration_ready）</td><td><code>POST /v1/chat/completions</code> 或 <code>POST /v1/responses</code></td></tr>
         <tr><td>Grok 文字</td><td>按 <code>grok_text_chat</code> 家族合同选择精确模型</td><td><code>POST /v1/chat/completions</code></td></tr>
         <tr><td>Claude Code 与 Anthropic Messages（5）</td><td><code>claude-fable-5</code>、<code>claude-fable-5-2</code>、<code>claude-opus-5</code>、<code>claude-opus-5-5</code>、<code>claude-sonnet-5</code></td><td><code>POST /v1/messages</code></td></tr>
         <tr><td>Image2 同步图片（1）</td><td><code>image2</code></td><td><code>POST /v1/images/generations</code>；编辑用 <code>POST /v1/images/edits</code></td></tr>
@@ -421,7 +421,7 @@ curl -X POST "https://api.yuqitoken.cn/v1/videos" \
       <p>按输出秒计费；以下 5 秒合计按普通充值口径估算，实际扣费以本站账单为准。</p>
 <table><thead><tr><th>型号与分辨率</th></tr></thead><tbody><tr><td>普通版 720p</td></tr><tr><td>普通版 1080p</td></tr><tr><td>Flash 720p</td></tr></tbody></table><p>价格请查看<a href="https://console.yuqitoken.cn/pricing">本站价格页</a>。</p>
       
-      <h2 id="catalog-20261127">在售模型接入</h2><p>以下型号以本站当前目录为准。价格见<a href="https://console.yuqitoken.cn/pricing">本站价格页</a>。</p><h3>文字模型</h3><p><code>LongCat-2.5</code>、<code>agnes-3.0-flash</code>、<code>as-gemini-3.1-pro-preview</code>、<code>as-gemini-3.6-flash</code>、<code>as-gemini-3.8-flash</code>、<code>as-gemini-4-argon</code>、<code>as-gemini-4-carbon</code>、<code>as-gemini-4-hydrogen</code>、<code>deepseek-v4-pro</code>、<code>deepseek-v4-pro-official-key</code>、<code>deepseek-v4.1-flash-1017</code>、<code>deepseek-v4.1-flash-1017-official-key</code>、<code>deepseek-v4.1-flash-1214</code>、<code>deepseek-v4.1-flash-1214-official-key</code>、<code>gemini-3-flash</code>、<code>gemini-3.1-flash-lite</code>、<code>gemini-3.1-pro-preview</code>、<code>gemini-3.5-flash</code>、<code>gemini-3.5-flash-lite</code>、<code>gemini-3.6-flash</code>、<code>gemini-3.7-flash</code>、<code>gemini-3.8-flash</code>、<code>gemini-4-argon</code>、<code>glm-5.1</code>、<code>glm-5.2</code>、<code>glm-5.3</code>、<code>glm-5.3-flash</code>、<code>glm-5.3-flashx</code>、<code>glm-5.4</code>、<code>gpt-5.5</code>、<code>gpt-5.6-luna</code>、<code>gpt-5.6-sol</code>、<code>gpt-5.6-terra</code>、<code>gpt-6-astra</code>、<code>gpt-6-luna</code>、<code>gpt-6-sol</code>、<code>gpt-6.1-sol</code>、<code>gpt-6.2-astra</code>、<code>gpt-6.2-sol</code>、<code>hy3</code>、<code>hy4</code>、<code>kimi-k2.5</code>、<code>kimi-k2.6</code>、<code>kimi-k2.7-code</code>、<code>kimi-k2.8-code</code>、<code>kimi-k2.8-preview</code>、<code>kimi-k3</code>、<code>kimi-k3.1-pro</code>、<code>kimi-k3.1-pro-highspeed</code>、<code>mimo-v2.5-pro</code>、<code>mimo-v2.6-flash</code>、<code>mimo-v2.6-pro</code>、<code>minimax-m2.5</code>、<code>minimax-m2.7</code>、<code>minimax-m2.7-highspeed</code>、<code>minimax-m3</code>、<code>minimax-m3.1-flash</code>、<code>mu1-muse-chat</code>、<code>mu1-muse-invite</code>、<code>mu1-muse-live</code>、<code>nemotron-3-ultra</code>、<code>nemotron-3.5-lightning</code>、<code>qwen3.7-max</code>、<code>qwen3.7-plus</code>、<code>qwen3.8-27b</code>、<code>qwen3.8-flash</code>、<code>qwen3.8-max</code>、<code>qwen4-max</code>、<code>sensenova-6.8-flash-lite</code>、<code>step-3.7-flash</code>、<code>step-5</code></p><p><code>POST /v1/chat/completions</code>：传 <code>model</code>、<code>messages</code>、<code>max_tokens</code>、<code>stream</code>。</p><pre><code>{
+      <h2 id="catalog-20261127">在售模型接入</h2><p>以下型号以本站当前目录为准。价格见<a href="https://console.yuqitoken.cn/pricing">本站价格页</a>。</p><h3>文字模型</h3><p><code>LongCat-2.5</code>、<code>agnes-3.0-flash</code>、<code>as-gemini-3.1-pro-preview</code>、<code>as-gemini-3.6-flash</code>、<code>as-gemini-3.8-flash</code>、<code>as-gemini-4-argon</code>、<code>as-gemini-4-carbon</code>、<code>as-gemini-4-hydrogen</code>、<code>deepseek-v4-pro</code>、<code>deepseek-v4-pro-official-key</code>、<code>deepseek-v4.1-flash-1017</code>、<code>deepseek-v4.1-flash-1017-official-key</code>、<code>deepseek-v4.1-flash-1214</code>、<code>deepseek-v4.1-flash-1214-official-key</code>、<code>gemini-3-flash</code>、<code>gemini-3.1-flash-lite</code>、<code>gemini-3.1-pro-preview</code>、<code>gemini-3.5-flash</code>、<code>gemini-3.5-flash-lite</code>、<code>gemini-3.6-flash</code>、<code>gemini-3.7-flash</code>、<code>gemini-3.8-flash</code>、<code>gemini-4-argon</code>、<code>glm-5.1</code>、<code>glm-5.2</code>、<code>glm-5.3</code>、<code>glm-5.3-flash</code>、<code>glm-5.3-flashx</code>、<code>glm-5.4</code>、<code>gpt-5.5</code>、<code>gpt-5.6-luna</code>、<code>gpt-6-astra</code>、<code>gpt-6-luna</code>、<code>gpt-6-sol</code>、<code>gpt-6.1-sol</code>、<code>gpt-6.2-astra</code>、<code>gpt-6.2-sol</code>、<code>hy3</code>、<code>hy4</code>、<code>kimi-k2.5</code>、<code>kimi-k2.6</code>、<code>kimi-k2.7-code</code>、<code>kimi-k2.8-code</code>、<code>kimi-k2.8-preview</code>、<code>kimi-k3</code>、<code>kimi-k3.1-pro</code>、<code>kimi-k3.1-pro-highspeed</code>、<code>mimo-v2.5-pro</code>、<code>mimo-v2.6-flash</code>、<code>mimo-v2.6-pro</code>、<code>minimax-m2.5</code>、<code>minimax-m2.7</code>、<code>minimax-m2.7-highspeed</code>、<code>minimax-m3</code>、<code>minimax-m3.1-flash</code>、<code>mu1-muse-chat</code>、<code>mu1-muse-invite</code>、<code>mu1-muse-live</code>、<code>nemotron-3-ultra</code>、<code>nemotron-3.5-lightning</code>、<code>qwen3.7-max</code>、<code>qwen3.7-plus</code>、<code>qwen3.8-27b</code>、<code>qwen3.8-flash</code>、<code>qwen3.8-max</code>、<code>qwen4-max</code>、<code>sensenova-6.8-flash-lite</code>、<code>step-3.7-flash</code>、<code>step-5</code></p><p><code>POST /v1/chat/completions</code>：传 <code>model</code>、<code>messages</code>、<code>max_tokens</code>、<code>stream</code>。</p><pre><code>{
   &quot;model&quot;: &quot;LongCat-2.5&quot;,
   &quot;messages&quot;: [
     {
@@ -2769,7 +2769,7 @@ client = OpenAI(
 )
 
 completion = client.chat.completions.create(
-    model="gpt-5.6-terra",
+    model="gpt-6.1-sol",
     messages=[{"role": "user", "content": "写一段产品更新说明。"}],
 )
 print(completion.choices[0].message.content)</code></pre>
@@ -3195,16 +3195,12 @@ print(completion.choices[0].message.content)</code></pre>
       "call_action": "configure_and_validate",
       "models": [
         "gpt-5.5",
-        "gpt-5.6-sol",
-        "gpt-5.6-terra",
         "gpt-6-astra",
         "gpt-6-sol"
       ],
       "model_status": {
         "gpt-5.5": "documented",
         "gpt-5.6-luna": "retired_no_new_orders",
-        "gpt-5.6-sol": "documented",
-        "gpt-5.6-terra": "documented",
         "gpt-6-astra": "documented",
         "gpt-6-sol": "documented",
         "gpt-6-luna": "retired_no_new_orders"
@@ -3298,16 +3294,12 @@ print(completion.choices[0].message.content)</code></pre>
       "call_action": "configure_and_validate",
       "models": [
         "gpt-5.5",
-        "gpt-5.6-sol",
-        "gpt-5.6-terra",
         "gpt-6-astra",
         "gpt-6-sol"
       ],
       "model_status": {
         "gpt-5.5": "documented",
         "gpt-5.6-luna": "retired_no_new_orders",
-        "gpt-5.6-sol": "documented",
-        "gpt-5.6-terra": "documented",
         "gpt-6-astra": "documented",
         "gpt-6-sol": "documented",
         "gpt-6-luna": "retired_no_new_orders"
@@ -8262,8 +8254,6 @@ print(completion.choices[0].message.content)</code></pre>
           "glm-5.4",
           "gpt-5.5",
           "gpt-5.6-luna",
-          "gpt-5.6-sol",
-          "gpt-5.6-terra",
           "gpt-6-astra",
           "gpt-6-luna",
           "gpt-6-sol",
@@ -10302,8 +10292,6 @@ print(completion.choices[0].message.content)</code></pre>
     "model_status": {
       "gpt-5.5": "documented",
       "gpt-5.6-luna": "documented",
-      "gpt-5.6-sol": "documented",
-      "gpt-5.6-terra": "documented",
       "gpt-6-astra": "documented",
       "gpt-6-sol": "documented",
       "gpt-6-luna": "documented"
@@ -10313,8 +10301,6 @@ print(completion.choices[0].message.content)</code></pre>
     "candidate_model_set": [
       "gpt-5.5",
       "gpt-5.6-luna",
-      "gpt-5.6-sol",
-      "gpt-5.6-terra",
       "gpt-6-astra",
       "gpt-6-luna",
       "gpt-6-sol"
@@ -10492,8 +10478,6 @@ print(completion.choices[0].message.content)</code></pre>
     "gpt_text": {
       "models": [
         "gpt-5.5",
-        "gpt-5.6-sol",
-        "gpt-5.6-terra",
         "gpt-6-astra",
         "gpt-6-sol"
       ],

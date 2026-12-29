@@ -399,16 +399,12 @@
       "call_action": "configure_and_validate",
       "models": [
         "gpt-5.5",
-        "gpt-5.6-sol",
-        "gpt-5.6-terra",
         "gpt-6-astra",
         "gpt-6-sol"
       ],
       "model_status": {
         "gpt-5.5": "documented",
         "gpt-5.6-luna": "retired_no_new_orders",
-        "gpt-5.6-sol": "documented",
-        "gpt-5.6-terra": "documented",
         "gpt-6-astra": "documented",
         "gpt-6-sol": "documented",
         "gpt-6-luna": "retired_no_new_orders"
@@ -502,16 +498,12 @@
       "call_action": "configure_and_validate",
       "models": [
         "gpt-5.5",
-        "gpt-5.6-sol",
-        "gpt-5.6-terra",
         "gpt-6-astra",
         "gpt-6-sol"
       ],
       "model_status": {
         "gpt-5.5": "documented",
         "gpt-5.6-luna": "retired_no_new_orders",
-        "gpt-5.6-sol": "documented",
-        "gpt-5.6-terra": "documented",
         "gpt-6-astra": "documented",
         "gpt-6-sol": "documented",
         "gpt-6-luna": "retired_no_new_orders"
@@ -5466,8 +5458,6 @@
           "glm-5.4",
           "gpt-5.5",
           "gpt-5.6-luna",
-          "gpt-5.6-sol",
-          "gpt-5.6-terra",
           "gpt-6-astra",
           "gpt-6-luna",
           "gpt-6-sol",
@@ -7506,8 +7496,6 @@
     "model_status": {
       "gpt-5.5": "documented",
       "gpt-5.6-luna": "documented",
-      "gpt-5.6-sol": "documented",
-      "gpt-5.6-terra": "documented",
       "gpt-6-astra": "documented",
       "gpt-6-sol": "documented",
       "gpt-6-luna": "documented"
@@ -7517,8 +7505,6 @@
     "candidate_model_set": [
       "gpt-5.5",
       "gpt-5.6-luna",
-      "gpt-5.6-sol",
-      "gpt-5.6-terra",
       "gpt-6-astra",
       "gpt-6-luna",
       "gpt-6-sol"
@@ -7696,8 +7682,6 @@
     "gpt_text": {
       "models": [
         "gpt-5.5",
-        "gpt-5.6-sol",
-        "gpt-5.6-terra",
         "gpt-6-astra",
         "gpt-6-sol"
       ],
